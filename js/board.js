@@ -186,7 +186,7 @@ function renderBooksSection() {
                 <div class="w-full h-full rounded-[2px_5px_5px_2px] overflow-hidden relative flex flex-col justify-between p-2 sm:p-3 pl-3 sm:pl-4 border border-white/15">
                     <img
                         src="${book.coverImg}"
-                        alt="Sampul ${book.title}"
+                        alt="Sampul buku ${book.title} karya ${book.author} — Rekomendasi Zelcy Wiluarta"
                         loading="lazy"
                         decoding="async"
                         class="absolute inset-0 w-full h-full object-cover z-[2]"
@@ -1324,7 +1324,8 @@ function renderExpGallerySlide() {
 
                         <img
                             src="${photo.src}"
-                            alt="${photo.caption}"
+                            alt="Zelcy Wiluarta — ${data.role} di ${data.org}: ${photo.caption}"
+                            decoding="async"
                             class="w-full h-full object-cover relative z-[2]"
                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                         >
@@ -1373,7 +1374,9 @@ function renderExpGallerySlide() {
                         <div class="w-full aspect-[16/10] bg-[#101815] overflow-hidden mb-1.5 flex items-center justify-center">
                             <img
                                 src="${item.src}"
-                                alt="${item.caption}"
+                                alt="Dokumentasi ${data.role} (${data.org}) — ${item.caption}"
+                                loading="lazy"
+                                decoding="async"
                                 class="w-full h-full object-cover"
                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                             >
