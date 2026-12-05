@@ -1,437 +1,1004 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zelcy Wiluarta — Portofolio</title>
+    <title>Zelcy Wiluarta — Investigation Board &amp; Maker's Portfolio</title>
 
-    <!-- Google Fonts: Inter (Fallback for SF Pro) -->
+    <!-- Google Fonts: JetBrains Mono (Specs) + Caveat & Kalam (Handwritten Notes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN & Configuration -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/tailwind-config.js"></script>
 
-    <!-- Custom Stylesheet -->
+    <!-- Cutting Mat, Polaroids, Sticky Notes & Red String Styles -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
-
-    <!-- Application Data & Scripts -->
-    <script src="js/data.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <!-- Dynamic SVG Red Strings, Case Modal & Public Guestbook Engine -->
+    <script src="js/board.js" defer></script>
+    <script src="js/guestbook.js" defer></script>
 </head>
-<body class="selection:bg-ios-blue/15 selection:text-ios-blue">
-    <div class="noise-overlay" aria-hidden="true"></div>
+<body class="cutting-mat">
 
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-        <!-- Top-Left Deep Indigo/Slate Orb -->
-        <div class="absolute -top-36 -left-28 w-[34rem] h-[34rem] rounded-full bg-indigo-600/[0.13] blur-[130px] animate-float-slow"></div>
-        <!-- Mid-Right Muted Teal/Cyan Orb -->
-        <div class="absolute top-[28%] -right-32 w-[30rem] h-[30rem] rounded-full bg-sky-500/[0.09] blur-[140px] animate-float-reverse"></div>
-        <!-- Bottom-Left Soft Violet Orb -->
-        <div class="absolute bottom-[-10%] left-[18%] w-[36rem] h-[36rem] rounded-full bg-violet-600/[0.09] blur-[150px] animate-float-slow"></div>
-        <!-- Subtle Radial Vignette -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,transparent_0%,#06070B_88%)]"></div>
-    </div>
+    <!-- Analog Film Grain, Animated Workbench Components & Interactive Warm Lamp Light -->
+    <div class="desk-grain" aria-hidden="true"></div>
+    <div id="workbench-components" class="workbench-components-layer" aria-hidden="true"></div>
+    <div class="cursor-lamp" aria-hidden="true"></div>
 
+    <!-- Top & Left Precision Cutting Mat Rulers -->
+    <div class="ruler-corner" aria-hidden="true">CM</div>
+    <div id="ruler-top" class="ruler-top" aria-hidden="true"></div>
+    <div id="ruler-left" class="ruler-left" aria-hidden="true"></div>
 
-    <!-- Translucent Sticky Navigation Bar -->
-      <div class="sticky top-4 z-40 px-4 sm:px-6">
-        <header class="frosted-nav max-w-4xl mx-auto rounded-2xl px-4 sm:px-6 h-14 flex items-center justify-between">
-            <!-- Monogram & Name -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <!-- <span class="w-7 h-7 rounded-lg bg-white/[0.07] border border-white/[0.14] flex items-center justify-center font-mono text-xs font-medium text-indigo-300 group-hover:border-indigo-400/40 group-hover:text-white transition-colors">
-                    ZW
-                </span> -->
-                <span class="font-semibold text-[14px] tracking-tight text-slate-100 group-hover:text-white transition-colors">
-                    Zelcy Wiluarta
-                </span>
-            </a>
-
-            <!-- Desktop Links -->
-            <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-400">
-                <a href="#about" data-i18n="nav.about" class="hover:text-white transition-colors">Tentang</a>
-                <a href="#projects" data-i18n="nav.projects" class="hover:text-white transition-colors">Karya</a>
-                <a href="#experience" data-i18n="nav.experience" class="hover:text-white transition-colors">Pengalaman</a>
-                <a href="#skills" data-i18n="nav.skills" class="hover:text-white transition-colors">Keahlian</a>
-            </nav>
-
-            <!-- Language Segmented Toggle & Mobile Button -->
-            <div class="flex items-center gap-2.5">
-                <div class="glass-segment rounded-xl p-0.5 flex items-center text-[11px] font-mono" role="group" aria-label="Language Switcher">
-                    <button id="btn-lang-id" onclick="setLanguage('id')" class="segment-btn active px-2.5 py-1 rounded-[9px] font-medium">ID</button>
-                    <button id="btn-lang-en" onclick="setLanguage('en')" class="segment-btn px-2.5 py-1 rounded-[9px] font-medium">EN</button>
-                </div>
-
-                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
-                    </svg>
-                </button>
+    <!-- Top-Right Tactile File Clip Navigation -->
+    <header class="file-clip-nav-wrap" aria-label="Navigasi Berkas">
+        <!-- Metallic Bulldog / Binder Clip Jaws & Wire Handles -->
+        <div class="bulldog-clip-head" aria-hidden="true">
+            <svg class="bulldog-wire-ears" width="54" height="14" viewBox="0 0 54 14" fill="none">
+                <path d="M12 13 L8 3 C7.5 1.5 9 1 11 1 H19 C21 1 22.5 1.5 22 3 L18 13" stroke="#cbd5e1" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M36 13 L32 3 C31.5 1.5 33 1 35 1 H43 C45 1 46.5 1.5 46 3 L42 13" stroke="#cbd5e1" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <div class="bulldog-clamp-bar">
+                <span class="bulldog-rivet"></span>
+                <span class="text-[8px] tracking-[0.22em] text-stone-300/75 uppercase select-none">FILE CLIP // INDEX</span>
+                <span class="bulldog-rivet"></span>
             </div>
-        </header>
-
-        <!-- Mobile Dropdown Sheet -->
-        <div id="mobile-menu" class="hidden md:hidden frosted-nav max-w-4xl mx-auto mt-2 rounded-2xl p-3 space-y-1 text-[14px] font-medium text-slate-300">
-            <a href="#about" onclick="closeMobileMenu()" data-i18n="nav.about" class="block px-3.5 py-2 rounded-xl hover:bg-white/[0.06] hover:text-white transition-colors">Tentang</a>
-            <a href="#projects" onclick="closeMobileMenu()" data-i18n="nav.projects" class="block px-3.5 py-2 rounded-xl hover:bg-white/[0.06] hover:text-white transition-colors">Karya</a>
-            <a href="#experience" onclick="closeMobileMenu()" data-i18n="nav.experience" class="block px-3.5 py-2 rounded-xl hover:bg-white/[0.06] hover:text-white transition-colors">Pengalaman</a>
-            <a href="#skills" onclick="closeMobileMenu()" data-i18n="nav.skills" class="block px-3.5 py-2 rounded-xl hover:bg-white/[0.06] hover:text-white transition-colors">Keahlian</a>
         </div>
-    </div>
 
-    <!-- <main class="max-w-4xl mx-auto px-5 sm:px-8"> -->
-         <main class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8">
+        <!-- Clamped Paper-Clipped File Index Tabs -->
+        <nav id="file-clip-nav" class="file-clip-tabs-row">
+            <a href="#intro" data-nav-target="intro" class="file-clip-tab is-active" style="--tab-accent: #b91c1c;">
+                <span class="wire-paperclip" aria-hidden="true"></span>
+                <span class="tab-num">01</span>
+                <span class="tab-label">ZELCY</span>
+            </a>
+            <a href="#projects" data-nav-target="projects" class="file-clip-tab" style="--tab-accent: #047857;">
+                <span class="wire-paperclip" aria-hidden="true"></span>
+                <span class="tab-num">02</span>
+                <span class="tab-label">PROJ</span>
+            </a>
+            <a href="#experience" data-nav-target="experience" class="file-clip-tab" style="--tab-accent: #b45309;">
+                <span class="wire-paperclip" aria-hidden="true"></span>
+                <span class="tab-num">03</span>
+                <span class="tab-label">EXP</span>
+            </a>
+            <a href="#books" data-nav-target="books" class="file-clip-tab" style="--tab-accent: #9f1239;">
+                <span class="wire-paperclip" aria-hidden="true"></span>
+                <span class="tab-num">04</span>
+                <span class="tab-label">BUKU</span>
+            </a>
+            <a href="#guestbook" data-nav-target="guestbook" class="file-clip-tab" style="--tab-accent: #0369a1;">
+                <span class="wire-paperclip" aria-hidden="true"></span>
+                <span class="tab-num">05</span>
+                <span class="tab-label">PESAN</span>
+            </a>
+            <a href="#contact" data-nav-target="contact" class="file-clip-tab hidden sm:flex" style="--tab-accent: #6d28d9;">
+                <span class="wire-paperclip" aria-hidden="true"></span>
+                <span class="tab-num">06</span>
+                <span class="tab-label">KONTAK</span>
+            </a>
+        </nav>
+    </header>
 
-        <!-- HERO SECTION -->
-        <!-- <section id="about" class="pt-14 pb-16 sm:pt-24 sm:pb-24">
-            <div class="max-w-2xl space-y-6">
-               
-                <div class="space-y-2">
-                    <p data-i18n="hero.greeting" class="text-[15px] font-medium text-ios-blue">
-                        Halo, saya
-                    </p>
+    <!-- ======================================================================
+         MAIN INVESTIGATION BOARD (WITH FULL-PAGE SVG RED STRINGS ON TOP!)
+         ====================================================================== -->
+    <main id="investigation-board">
 
-                    <h1 class="text-7xl sm:text-7xl font-bold tracking-tight text-ios-text leading-normal pb-2 animate-typing overflow-hidden whitespace-nowrap border-r-2 border-ios-text pr-1">
-                        Zelcy Wiluarta
-                    </h1>
+        <!-- Dynamic SVG Red Strings Layer (Rendered ABOVE all files & notes) -->
+        <svg id="string-layer" aria-hidden="true">
+            <g id="string-shadows-group"></g>
+            <g id="string-paths-group"></g>
+            <g id="string-knots-group"></g>
+        </svg>
 
-                    <p data-i18n="hero.role" class="text-lg sm:text-xl font-medium text-ios-secondary tracking-tight pt-0.5">
-                        Mahasiswa Teknik Komputer PENS • Embedded Systems &amp; Web Developer
-                    </p>
-                </div>
+        <!-- ==================================================================
+             BAGIAN 1: PENGENALAN TENTANG ZELCY (SATU LAYAR PENUH / 100VH)
+             ================================================================== -->
+        <section id="intro" class="min-h-[calc(100vh-24px)] flex items-center pt-16 pb-10 sm:py-20 px-4 sm:px-8 lg:px-12">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
 
-              
-                <p data-i18n="hero.bio" class="text-[16px] sm:text-[17px] text-ios-secondary leading-relaxed">
-                    Saat ini menempuh studi Teknik Komputer di Politeknik Elektronika Negeri Surabaya (PENS) angkatan 2024. Saya tertarik membangun perangkat keras dan sistem tertanam untuk robotika, mengembangkan aplikasi web yang fungsional, serta memiliki latar belakang di bidang desain visual. Di luar perkuliahan, saya sedang mendalami bahasa Jepang untuk persiapan karier profesional.
-                </p>
+                    <!-- Left (7 Cols): Main Subject Dossier File -->
+                    <div class="lg:col-span-7">
+                        <div id="hero-dossier" class="hero-dossier paper-texture p-4 sm:p-9 pt-5 sm:pt-8 mx-auto max-w-[95%] sm:max-w-none">
+                            <!-- Red Pushpin Anchor -->
+                            <span id="pin-hero-dossier" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <!-- Drafting Tape -->
+                            <span class="masking-tape w-12 sm:w-20 -top-2 left-4 sm:left-6 -rotate-6"></span>
+                            <span class="masking-tape w-12 sm:w-20 -top-2 right-4 sm:right-6 rotate-6"></span>
 
-             
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ios-tertiary pt-1">
-                    <a href="https://maps.app.goo.gl/ZsPfzejMdDKF5xsH6" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center gap-x-5 gap-y-2 hover:text-ios-text transition-colors">
-                        <span class="inline-flex items-center gap-1.5">
-                            <i data-lucide="graduation-cap" class="w-4 h-4 text-ios-secondary"></i>
-                            <span data-i18n="hero.campus">Politeknik Elektronika Negeri Surabaya (PENS)</span>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-ios-secondary"></i>
-                            <span>Surabaya, Indonesia</span>
-                        </span>
-                    </a>
-                </div>
+                            <!-- File Header -->
+                            <div class="flex flex-wrap items-center justify-between gap-1 border-b border-stone-800/25 pb-1.5 sm:pb-2.5 mb-2.5 sm:mb-3.5 text-[8.5px] sm:text-[10.5px] text-stone-700">
+                                <span class="font-bold tracking-widest uppercase">DOSSIER // ZW-PENS-2024</span>
+                                <span class="rubber-stamp text-[7.5px] sm:text-[9.5px]">PRIMARY LEAD</span>
+                            </div>
 
-               
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <a href="https://github.com/Jeul-Si-666" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-text hover:bg-black/80 text-white text-[14px] font-medium transition-all shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                        </svg>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/zelcy-wiluarta/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-black/[0.03] text-ios-text border border-black/10 text-[14px] font-medium transition-all shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                        </svg>
-                        <span>LinkedIn</span>
-                    </a>
+                            <!-- Greeting & Name -->
+                            <p class="font-hand text-lg sm:text-3xl text-red-900 leading-none">
+                                Halo, kenalin saya —
+                            </p>
+                            <h1 class="text-xl sm:text-5xl font-bold tracking-tight text-stone-900 mt-0.5 sm:mt-1 leading-tight">
+                                Zelcy Wiluarta
+                            </h1>
+                            <p class="text-[10px] sm:text-[13.5px] font-semibold text-stone-800 bg-stone-900/[0.06] border-l-[3px] sm:border-l-4 border-red-800 pl-2.5 sm:pl-3 py-1.5 sm:py-2 mt-2 sm:mt-3 leading-snug sm:leading-relaxed">
+                                Computer Engineering Student (PENS 2024) | Embedded Systems &amp; Web Developer | Visual Artist
+                            </p>
+
+                            <!-- Natural Bio Description -->
+                            <p class="font-note text-[12px] sm:text-[16.5px] text-stone-800 leading-snug sm:leading-relaxed mt-2.5 sm:mt-3.5">
+                                Mahasiswa Teknik Komputer di <strong>Politeknik Elektronika Negeri Surabaya (PENS)</strong> angkatan 2024. Saya suka ngulik perangkat keras dan <em>embedded systems</em> untuk robotika kompetitif, membangun aplikasi web maupun mobile yang fungsional, serta membawa sentuhan ilustrasi &amp; desain visual ke dalam karya teknik. Saat ini saya juga aktif mendalami Bahasa Jepang (<em>Nihongo</em>) untuk persiapan karier profesional.
+                            </p>
+
+                            <!-- Quick Action Links -->
+                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-3.5 sm:mt-5 pt-3 sm:pt-4 border-t border-dashed border-stone-700/35">
+                                <a
+                                    href="#projects"
+                                    class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 bg-red-900 hover:bg-red-800 text-[#f3eee3] text-[10px] sm:text-xs font-bold tracking-wider uppercase rounded-sm shadow transition-colors"
+                                >
+                                    <span>Proyek</span>
+                                    <span>↓</span>
+                                </a>
+
+                                <a
+                                    href="https://github.com/Jeul-Si-666"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 bg-stone-900 hover:bg-stone-800 text-[#f3eee3] text-[10px] sm:text-xs font-semibold tracking-wide rounded-sm shadow transition-colors"
+                                >
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                </a>
+
+                                <a
+                                    href="https://www.linkedin.com/in/zelcy-wiluarta/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 bg-[#dfd2b7] hover:bg-[#d2c19e] text-stone-900 border border-stone-700/40 text-[10px] sm:text-xs font-semibold tracking-wide rounded-sm shadow-sm transition-colors"
+                                >
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                    </svg>
+                                    <span>LinkedIn</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right (5 Cols): Side-by-side 2-Column on Mobile, Stacked on Desktop! -->
+                    <div class="lg:col-span-5 grid grid-cols-2 lg:flex lg:flex-col items-start lg:items-end gap-3.5 sm:gap-6 px-1 sm:px-0">
+                        <!-- Polaroid Portrait Card -->
+                        <div id="hero-polaroid" class="profile-polaroid paper-texture w-full sm:max-w-[285px]">
+                            <span id="pin-hero-photo" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+
+                            <div class="profile-photo-frame flex items-center justify-center">
+                                <img
+                                    src="Pic/me.jpeg"
+                                    alt="Foto Profil Zelcy Wiluarta"
+                                    width="640"
+                                    height="640"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                    class="w-full h-full object-cover contrast-[1.06] sepia-[0.12]"
+                                    onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+                                >
+                                <!-- Fallback Schematic Portrait if Offline -->
+                                <div id="photo-fallback" class="hidden flex-col items-center justify-center text-emerald-300/80 p-3 sm:p-6 text-center">
+                                    <svg class="w-12 h-12 sm:w-20 sm:h-20 mb-1 sm:mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="32" cy="23" r="11"/>
+                                        <path d="M12 56c3-11 11-16 20-16s17 5 20 16" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="text-[8px] sm:text-[10px] tracking-widest">PORTRAIT // CE-24</span>
+                                </div>
+
+                                <span class="absolute bottom-1.5 right-1.5 px-1 sm:px-1.5 py-0.5 bg-black/65 text-[7px] sm:text-[9px] text-amber-200 tracking-wider">
+                                    PENS // SBY
+                                </span>
+                            </div>
+
+                            <div class="pt-1.5 sm:pt-3 text-center">
+                                <p class="font-hand text-base sm:text-2xl font-bold text-stone-900 leading-none">
+                                    Zelcy Wiluarta
+                                </p>
+                                <span class="text-[7.5px] sm:text-[10px] text-stone-600 tracking-widest uppercase block mt-0.5 sm:mt-1">
+                                    ID #CE-2024
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Paired Core Focus Sticky Note -->
+                        <aside id="hero-sticky" class="sticky-note note-canary w-full sm:max-w-[255px] mt-2 lg:mt-0" style="--rot: -2.4deg;">
+                            <span id="pin-hero-sticky" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[8px] sm:text-[9px] uppercase tracking-widest text-stone-700/80 block">ARSENAL KEAHLIAN</span>
+                                <p class="font-hand text-[15px] sm:text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    C/C++ &amp; STM32 • Python &amp; Django • Web &amp; Flutter • Nihongo • Visual Art
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
                 </div>
             </div>
-        </section> -->
-
-         <section id="about" class="pt-14 pb-16 sm:pt-24 sm:pb-24">
-            <!-- <div class="max-w-2xl space-y-7"> -->
-                <!-- Status Pill with Soft Ambient Pulse -->
-                <!-- <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.09] backdrop-blur-md">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                    </span>
-                    <span data-i18n="hero.status" class="text-[12px] font-medium text-slate-300 tracking-wide">
-                        Surabaya, Indonesia • Terbuka untuk Peluang
-                    </span>
-                </div> -->
-
-                <!-- Display Heading (Generous line-height & pb-2 so 'y' never clips) -->
-                <div class="space-y-3">
-                    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-ambient-gradient leading-[1.2] pb-2">
-                        Zelcy Wiluarta
-                    </h1>
-                    <p data-i18n="hero.role" class="text-lg sm:text-xl font-medium text-indigo-300/90 leading-relaxed">
-                        Mahasiswa Teknik Komputer di PENS • Embedded Systems &amp; Web Developer
-                    </p>
-                </div>
-
-                <!-- Natural Bio -->
-                <p data-i18n="hero.bio" class="text-[15px] sm:text-[16.5px] text-slate-400 leading-[1.75]">
-                    Menempuh studi Teknik Komputer di Politeknik Elektronika Negeri Surabaya (PENS). Saya merancang sistem tertanam dan perangkat keras untuk robotika otonom, membangun aplikasi web maupun mobile yang presisi, serta tengah mendalami bahasa Jepang (JLPT N5–N4) sebagai persiapan berkarier di lingkungan rekayasa global.
-                </p>
-
-                <!-- Glassmorphic Action Buttons with Crisp Inline SVG Icons -->
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                    <a href="https://www.linkedin.com/in/zelcy-wiluarta/" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-white border border-indigo-400/30 hover:border-indigo-300/50 backdrop-blur-md text-[14px] font-medium transition-all shadow-[0_8px_25px_-6px_rgba(99,102,241,0.35)]">
-                        <svg class="w-4 h-4 fill-current text-indigo-300" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                        </svg>
-                        <span>LinkedIn</span>
-                    </a>
-
-                    <a href="https://github.com/Jeul-Si-666" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white/[0.045] hover:bg-white/[0.09] text-slate-100 border border-white/[0.11] hover:border-white/[0.22] backdrop-blur-md text-[14px] font-medium transition-all">
-                        <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                        </svg>
-                        <span>GitHub</span>
-                    </a>
-
-                    <a href="#projects"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-400 hover:text-white text-[14px] font-medium transition-colors">
-                        <span data-i18n="hero.ctaProjects">Lihat Karya</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </a>
-                </div>
-            <!-- </div> -->
         </section>
 
-        <!-- EXPERIENCE SECTION (iOS Grouped List Style) -->
-        <!-- <section id="experience" class="py-12 sm:py-16">
-            <div class="mb-6">
-                <h2 data-i18n="section.experience" class="text-2xl sm:text-[28px] font-bold tracking-tight text-ios-text">
-                    Pengalaman
-                </h2>
-                <p data-i18n="section.experienceSub" class="text-[14px] text-ios-secondary mt-1">
-                    Riwayat pelatihan, riset robotika, pengajaran, dan organisasi.
-                </p>
-            </div>
+        <!-- ==================================================================
+             BAGIAN 2: PROJECT - PROJECT
+             (Kartu Proyek Polaroid + Sticky Note Tiap Proyek + Benang Merah)
+             ================================================================== -->
+        <section id="projects" class="py-20 sm:py-24 px-4 sm:px-8 lg:px-12 border-t border-emerald-200/10">
+            <div class="max-w-6xl mx-auto">
 
-            
-            <div id="experience-container" class="ios-card divide-y divide-black/[0.06] overflow-hidden">
-               
+                <!-- Section Header + Anchor Pin + Category Filter -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div>
+                        <div class="section-pin-badge mb-3">
+                            <span id="pin-projects-hub" class="pushpin pushpin-red left-2.5 top-1/2 -translate-y-1/2"></span>
+                            <span>Board #02 — Investigation Files</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-emerald-50">
+                            Proyek &amp; Eksperimen Teknis
+                        </h2>
+                        <p class="font-note text-base sm:text-lg text-emerald-100/75 mt-1">
+                            Klik kartu proyek untuk membuka map detail berkas. Setiap proyek terhubung benang merah dengan catatan teknisnya.
+                        </p>
+                    </div>
+
+                    <!-- Folder Tab Filters -->
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Proyek">
+                        <button type="button" class="folder-filter-btn active" data-filter="all">
+                            ALL FILES (6)
+                        </button>
+                        <button type="button" class="folder-filter-btn" data-filter="embedded">
+                            EMBEDDED &amp; ROBOTICS
+                        </button>
+                        <button type="button" class="folder-filter-btn" data-filter="web">
+                            WEB &amp; MOBILE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Neat 2-Column Grid of [Project Polaroid + Paired Sticky Note] Clusters -->
+                <div id="projects-board" class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-7 sm:gap-y-16">
+
+                    <!-- PROJECT 1: EROS Robot Soccer -->
+                    <div class="project-cluster flex flex-col sm:flex-row items-center sm:items-start gap-5" data-category="embedded" data-cluster-id="eros">
+                        <article class="polaroid-card paper-texture w-full sm:w-[62%] shrink-0" style="--rot: -1.6deg;" data-project-id="eros" tabindex="0">
+                            <span id="pin-proj-eros" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <div class="polaroid-photo flex flex-col justify-between p-2.5">
+                                <div class="flex justify-between text-[8.5px] text-emerald-300/80">
+                                    <span>CASE #01 // KRI</span>
+                                    <span>STM32-RTOS</span>
+                                </div>
+                                <svg class="w-full h-20 text-emerald-400/85" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="100" cy="42" r="26" stroke-dasharray="3 2"/>
+                                    <polygon points="100,18 122,34 114,58 86,58 78,34" fill="rgba(16,185,129,0.12)"/>
+                                    <rect x="91" y="34" width="18" height="16" stroke="#f87171"/>
+                                    <line x1="128" y1="40" x2="170" y2="24" stroke="#f87171" stroke-dasharray="4 2"/>
+                                    <circle cx="170" cy="24" r="5" stroke="#f87171"/>
+                                </svg>
+                                <div class="flex justify-between text-[8px] text-stone-400">
+                                    <span>PENS ROBOTICS</span>
+                                    <span>[KLIK DETAIL]</span>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <h3 class="text-[15px] font-bold text-stone-900">ERSOW Robot Soccer</h3>
+                                <p class="font-note text-[13.5px] text-stone-700 leading-snug mt-1">
+                                    Hardware &amp; Embedded Systems untuk tim robot sepak bola beroda PENS.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-2.5 text-[9.5px]">
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Hardware</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">C/C++</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Robotics</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="sticky-note note-canary w-full sm:w-[38%] sm:mt-8" style="--rot: 2.5deg;">
+                            <span id="pin-note-eros" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[9px] uppercase tracking-widest text-stone-700/80 block">NOTE // #01</span>
+                                <h4 class="font-hand text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    C / C++ &amp; STM32
+                                </h4>
+                                <p class="font-note text-[12.5px] text-stone-800 leading-snug mt-1">
+                                    Integrasi PCB elektronika, pembacaan sensor, &amp; firmware real-time untuk KRI.
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- PROJECT 2: Arduino Due DC Motor PID -->
+                    <div class="project-cluster flex flex-col sm:flex-row items-center sm:items-start gap-5" data-category="embedded" data-cluster-id="motor-pid">
+                        <article class="polaroid-card paper-texture w-full sm:w-[62%] shrink-0" style="--rot: 1.4deg;" data-project-id="motor-pid" tabindex="0">
+                            <span id="pin-proj-motor-pid" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <div class="polaroid-photo flex flex-col justify-between p-2.5">
+                                <div class="flex justify-between text-[8.5px] text-lime-300/80">
+                                    <span>CASE #02 // CTRL</span>
+                                    <span>INV-PWM</span>
+                                </div>
+                                <svg class="w-full h-20 text-lime-300/85" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <line x1="16" y1="32" x2="184" y2="32" stroke="#fbbf24" stroke-dasharray="3 3"/>
+                                    <path d="M16 68 Q 42 10, 66 38 T 114 31 T 184 32" stroke="#4ade80" stroke-width="2"/>
+                                    <polyline points="16,76 28,76 28,68 40,68 40,76 52,76 52,68 64,68" stroke="#94a3b8" stroke-width="1.1"/>
+                                </svg>
+                                <div class="flex justify-between text-[8px] text-stone-400">
+                                    <span>SERIAL TELEMETRY</span>
+                                    <span>[KLIK DETAIL]</span>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <h3 class="text-[15px] font-bold text-stone-900">Arduino Due DC Motor PID</h3>
+                                <p class="font-note text-[13.5px] text-stone-700 leading-snug mt-1">
+                                    Kendali motor DC dengan rotary encoder, LCD keypad shield, inverted PWM, &amp; PID.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-2.5 text-[9.5px]">
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Arduino</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Control Systems</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">C++</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="sticky-note note-sage w-full sm:w-[38%] sm:mt-8" style="--rot: -2.3deg;">
+                            <span id="pin-note-motor-pid" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[9px] uppercase tracking-widest text-stone-700/80 block">NOTE // #02</span>
+                                <h4 class="font-hand text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    Closed-Loop PID
+                                </h4>
+                                <p class="font-note text-[12.5px] text-stone-800 leading-snug mt-1">
+                                    Tuning Kp/Ki/Kd via LCD Shield &amp; grafik telemetri serial real-time.
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- PROJECT 3: Line-Follower Track Simulator -->
+                    <div class="project-cluster flex flex-col sm:flex-row items-center sm:items-start gap-5" data-category="embedded web" data-cluster-id="line-sim">
+                        <article class="polaroid-card paper-texture w-full sm:w-[62%] shrink-0" style="--rot: -1.3deg;" data-project-id="line-sim" tabindex="0">
+                            <span id="pin-proj-line-sim" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <div class="polaroid-photo flex flex-col justify-between p-2.5">
+                                <div class="flex justify-between text-[8.5px] text-amber-200/80">
+                                    <span>CASE #03 // SIM</span>
+                                    <span>BIN-MASK</span>
+                                </div>
+                                <svg class="w-full h-20 text-amber-300/85" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <path d="M22 64 C 55 14, 95 14, 110 44 S 155 72, 180 22" stroke="#f5f5f4" stroke-width="3"/>
+                                    <rect x="94" y="30" width="28" height="22" rx="2" stroke="#ef4444" fill="rgba(239,68,68,0.14)"/>
+                                    <line x1="88" y1="24" x2="128" y2="24" stroke="#38bdf8" stroke-width="2"/>
+                                </svg>
+                                <div class="flex justify-between text-[8px] text-stone-400">
+                                    <span>PDF.JS + CANVAS</span>
+                                    <span>[KLIK DETAIL]</span>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <h3 class="text-[15px] font-bold text-stone-900">Line-Follower Track Simulator</h3>
+                                <p class="font-note text-[13.5px] text-stone-700 leading-snug mt-1">
+                                    Simulator lintasan robot berbasis web untuk render, skala, &amp; binarisasi peta trek.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-2.5 text-[9.5px]">
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">JavaScript</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">HTML5 Canvas</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="sticky-note note-sky w-full sm:w-[38%] sm:mt-8" style="--rot: 2.2deg;">
+                            <span id="pin-note-line-sim" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[9px] uppercase tracking-widest text-stone-700/80 block">NOTE // #03</span>
+                                <h4 class="font-hand text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    Canvas &amp; PDF.js
+                                </h4>
+                                <p class="font-note text-[12.5px] text-stone-800 leading-snug mt-1">
+                                    Impor peta trek PDF &amp; konversi thresholding hitam-putih untuk sensor virtual.
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- PROJECT 4: Arbain OneFlow -->
+                    <div class="project-cluster flex flex-col sm:flex-row items-center sm:items-start gap-5" data-category="web" data-cluster-id="arbain">
+                        <article class="polaroid-card paper-texture w-full sm:w-[62%] shrink-0" style="--rot: 1.7deg;" data-project-id="arbain" tabindex="0">
+                            <span id="pin-proj-arbain" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <div class="polaroid-photo flex flex-col justify-between p-2.5">
+                                <div class="flex justify-between text-[8.5px] text-sky-300/80">
+                                    <span>CASE #04 // CRM</span>
+                                    <span>EARLY-WARN</span>
+                                </div>
+                                <svg class="w-full h-20 text-sky-300/85" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <line x1="18" y1="56" x2="182" y2="56" stroke="#f87171" stroke-dasharray="4 3"/>
+                                    <polyline points="22,30 58,38 92,24 128,62 162,32 180,28" stroke="#38bdf8" stroke-width="2"/>
+                                    <circle cx="128" cy="62" r="4.5" fill="#ef4444" stroke="#fca5a5"/>
+                                </svg>
+                                <div class="flex justify-between text-[8px] text-stone-400">
+                                    <span>DJANGO + TS</span>
+                                    <span>[KLIK DETAIL]</span>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <h3 class="text-[15px] font-bold text-stone-900">Arbain OneFlow</h3>
+                                <p class="font-note text-[13.5px] text-stone-700 leading-snug mt-1">
+                                    Aplikasi CRM konsinyasi &amp; pantauan apotek dengan peringatan dini bahan baku.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-2.5 text-[9.5px]">
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Python</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Django</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">TypeScript</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="sticky-note note-kraft w-full sm:w-[38%] sm:mt-8" style="--rot: -2.6deg;">
+                            <span id="pin-note-arbain" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[9px] uppercase tracking-widest text-stone-700/80 block">NOTE // #04</span>
+                                <h4 class="font-hand text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    Python &amp; Django
+                                </h4>
+                                <p class="font-note text-[12.5px] text-stone-800 leading-snug mt-1">
+                                    Rekonsiliasi stok konsinyasi apotek &amp; early-warning bahan baku kritis.
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- PROJECT 5: Kotoba Flow -->
+                    <div class="project-cluster flex flex-col sm:flex-row items-center sm:items-start gap-5" data-category="web" data-cluster-id="kotoba">
+                        <article class="polaroid-card paper-texture w-full sm:w-[62%] shrink-0" style="--rot: -1.5deg;" data-project-id="kotoba" tabindex="0">
+                            <span id="pin-proj-kotoba" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <div class="polaroid-photo flex flex-col justify-between p-2.5">
+                                <div class="flex justify-between text-[8.5px] text-rose-300/85">
+                                    <span>CASE #05 // JLPT</span>
+                                    <span>NIHONGO</span>
+                                </div>
+                                <svg class="w-full h-20 text-rose-300/85" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="28" y="16" width="58" height="50" rx="3" fill="rgba(244,63,94,0.12)"/>
+                                    <text x="57" y="46" text-anchor="middle" fill="#fda4af" font-size="18" stroke="none">言葉</text>
+                                    <path d="M102 22 Q 118 58, 136 58 M136 24 Q 152 54, 174 54" stroke="#fda4af" stroke-width="1.8"/>
+                                </svg>
+                                <div class="flex justify-between text-[8px] text-stone-400">
+                                    <span>SPACED-RECALL</span>
+                                    <span>[KLIK DETAIL]</span>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <h3 class="text-[15px] font-bold text-stone-900">Kotoba Flow</h3>
+                                <p class="font-note text-[13.5px] text-stone-700 leading-snug mt-1">
+                                    Aplikasi kosakata bahasa Jepang bertingkat (kata kerja/sifat) &amp; spaced-recall.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-2.5 text-[9.5px]">
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Web App</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Japanese</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">UI/UX</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="sticky-note note-rose w-full sm:w-[38%] sm:mt-8" style="--rot: 2.6deg;">
+                            <span id="pin-note-kotoba" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[9px] uppercase tracking-widest text-stone-700/80 block">NOTE // #05</span>
+                                <h4 class="font-hand text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    Nihongo &amp; UI/UX
+                                </h4>
+                                <p class="font-note text-[12.5px] text-stone-800 leading-snug mt-1">
+                                    Pemisahan level Doushi &amp; Keiyoushi dengan algoritma pengulangan memori.
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- PROJECT 6: NiCe Music -->
+                    <div class="project-cluster flex flex-col sm:flex-row items-center sm:items-start gap-5" data-category="web" data-cluster-id="nice-music">
+                        <article class="polaroid-card paper-texture w-full sm:w-[62%] shrink-0" style="--rot: 1.5deg;" data-project-id="nice-music" tabindex="0">
+                            <span id="pin-proj-nice-music" class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                            <div class="polaroid-photo flex flex-col justify-between p-2.5">
+                                <div class="flex justify-between text-[8.5px] text-violet-300/85">
+                                    <span>CASE #06 // APK</span>
+                                    <span>FLUTTER</span>
+                                </div>
+                                <svg class="w-full h-20 text-violet-300/85" viewBox="0 0 200 84" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <line x1="42" y1="54" x2="42" y2="30"/>
+                                    <line x1="58" y1="62" x2="58" y2="22" stroke="#f472b6"/>
+                                    <line x1="74" y1="48" x2="74" y2="36"/>
+                                    <line x1="90" y1="66" x2="90" y2="18" stroke="#c084fc"/>
+                                    <line x1="106" y1="56" x2="106" y2="28"/>
+                                    <line x1="122" y1="62" x2="122" y2="22" stroke="#38bdf8"/>
+                                    <circle cx="156" cy="42" r="16" stroke-width="1.4"/>
+                                    <polygon points="153,36 163,42 153,48" fill="currentColor" stroke="none"/>
+                                </svg>
+                                <div class="flex justify-between text-[8px] text-stone-400">
+                                    <span>NATIVE ANDROID</span>
+                                    <span>[KLIK DETAIL]</span>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <h3 class="text-[15px] font-bold text-stone-900">NiCe Music</h3>
+                                <p class="font-note text-[13.5px] text-stone-700 leading-snug mt-1">
+                                    Aplikasi pemutar musik Android yang dibangun secara native lintas platform.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-2.5 text-[9.5px]">
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Flutter</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Dart</span>
+                                    <span class="px-1.5 py-0.5 bg-stone-800/10 border border-stone-700/25 text-stone-800">Mobile</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="sticky-note note-amber w-full sm:w-[38%] sm:mt-8" style="--rot: -2.2deg;">
+                            <span id="pin-note-nice-music" class="pushpin pushpin-yellow left-1/2 -translate-x-1/2 top-1"></span>
+                            <div class="sticky-note-sheet">
+                                <span class="text-[9px] uppercase tracking-widest text-stone-700/80 block">NOTE // #06</span>
+                                <h4 class="font-hand text-[20px] font-bold text-stone-900 leading-tight mt-1">
+                                    Flutter &amp; Dart
+                                </h4>
+                                <p class="font-note text-[12.5px] text-stone-800 leading-snug mt-1">
+                                    Pipeline audio lokal berlatensi rendah &amp; UI pemutar musik mobile yang halus.
+                                </p>
+                                <span class="sticky-corner-fold" aria-hidden="true"></span>
+                            </div>
+                        </aside>
+                    </div>
+
+                </div>
             </div>
-        </section> -->
-        
-        <section id="projects" class="py-12 sm:py-16">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <div>
-                    <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-400/90 block mb-1.5">01 / ARCHIVE</span>
-                    <h2 data-i18n="section.projects" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                        Karya &amp; Proyek Pilihan
+        </section>
+
+        <!-- ==================================================================
+             BAGIAN 3: PENGALAMAN
+             (Sticky Notes Kecil + Benang Merah Urut Sesuai Waktu Pengalaman!)
+             ================================================================== -->
+        <section id="experience" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 border-t border-emerald-200/10">
+            <div class="max-w-6xl mx-auto">
+
+                <!-- Section Header -->
+                <div class="mb-14">
+                    <div class="section-pin-badge mb-3">
+                        <span id="pin-exp-start" class="pushpin pushpin-red left-2.5 top-1/2 -translate-y-1/2"></span>
+                        <span>Board #03 — Chronological Trail</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-emerald-50">
+                        Jejak Pengalaman (Urut Waktu)
                     </h2>
-                    <p data-i18n="section.projectsSub" class="text-[14px] text-slate-400 mt-1">
-                        Eksplorasi sistem tertanam, robotika kompetitif, simulasi, dan aplikasi full-stack.
+                    <p class="font-note text-base sm:text-lg text-emerald-100/75 mt-1">
+                        Klik salah satu <em>sticky note</em> pengalaman untuk melihat galeri foto dokumentasi beserta ceritanya.
                     </p>
                 </div>
 
-                <!-- Interactive Glass Category Filter -->
-                <div class="glass-segment rounded-xl p-1 inline-flex items-center text-[12px] font-medium self-start sm:self-auto" role="tablist">
-                    <button onclick="setProjectFilter('all')" data-filter="all" class="filter-tab segment-btn active px-3 py-1.5 rounded-[9px]" data-i18n="filter.all">
-                        Semua
-                    </button>
-                    <button onclick="setProjectFilter('embedded')" data-filter="embedded" class="filter-tab segment-btn px-3 py-1.5 rounded-[9px]" data-i18n="filter.embedded">
-                        Embedded &amp; Robotika
-                    </button>
-                    <button onclick="setProjectFilter('web')" data-filter="web" class="filter-tab segment-btn px-3 py-1.5 rounded-[9px]" data-i18n="filter.web">
-                        Web &amp; Aplikasi
-                    </button>
-                </div>
-            </div>
+                <!-- Stepped Chronological Sticky Notes Grid (#01 -> #02 -> #03 -> #04 -> #05) -->
+                <div id="experience-grid" class="exp-timeline-grid grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-3.5 gap-y-6 sm:gap-x-10 md:gap-y-12 items-start">
 
-            <!-- Projects Frosted Grid -->
-            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Populated by JavaScript -->
+                    <!-- EXP #01 (2021 - 2023) -->
+                    <article class="sticky-note exp-sticky note-kraft cursor-pointer" style="--rot: -2.1deg;" data-exp-step="1" role="button" tabindex="0">
+                        <span id="pin-exp-1" class="pushpin pushpin-red left-1/2 -translate-x-1/2 top-1"></span>
+                        <div class="sticky-note-sheet">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-red-900 border-b border-stone-800/20 pb-1">
+                                <span>STEP #01</span>
+                                <span>2021 – 2023</span>
+                            </div>
+                            <h3 class="font-hand text-[23px] font-bold text-stone-900 leading-tight mt-2">
+                                Koordinator Seksi Bidang TIK
+                            </h3>
+                            <p class="text-[11px] font-bold text-stone-700 mt-0.5">
+                                OSIS SMAN 1 Paciran
+                            </p>
+                            <p class="font-note text-[13px] text-stone-800 leading-snug mt-2">
+                                Mengoordinasikan dukungan teknologi informasi, media digital organisasi, serta produksi &amp; penyuntingan video kegiatan sekolah.
+                            </p>
+                            <div class="mt-3 pt-2 border-t border-dashed border-stone-800/25 flex items-center justify-between text-[10px] font-bold text-red-950">
+                                <span>📷 3 FOTO DOKUMENTASI</span>
+                                <span>LIHAT GALERI →</span>
+                            </div>
+                            <span class="sticky-corner-fold" aria-hidden="true"></span>
+                        </div>
+                    </article>
+
+                    <!-- EXP #02 (Des 2024 - Mei 2026) -->
+                    <article class="sticky-note exp-sticky note-canary md:mt-8 cursor-pointer" style="--rot: 1.8deg;" data-exp-step="2" role="button" tabindex="0">
+                        <span id="pin-exp-2" class="pushpin pushpin-red left-1/2 -translate-x-1/2 top-1"></span>
+                        <div class="sticky-note-sheet">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-red-900 border-b border-stone-800/20 pb-1">
+                                <span>STEP #02</span>
+                                <span>Des 2024 – Mei 2026</span>
+                            </div>
+                            <h3 class="font-hand text-[23px] font-bold text-stone-900 leading-tight mt-2">
+                                Hardware Embedded
+                            </h3>
+                            <p class="text-[11px] font-bold text-stone-700 mt-0.5">
+                                EEPIS Robot Soccer On Wheeled (EROS)
+                            </p>
+                            <p class="font-note text-[13px] text-stone-800 leading-snug mt-2">
+                                Riset dan pengembangan perangkat keras elektronika, sistem tertanam STM32, serta firmware C/C++ robot sepak bola beroda PENS (KRI).
+                            </p>
+                            <div class="mt-3 pt-2 border-t border-dashed border-stone-800/25 flex items-center justify-between text-[10px] font-bold text-red-950">
+                                <span>📷 3 FOTO DOKUMENTASI</span>
+                                <span>LIHAT GALERI →</span>
+                            </div>
+                            <span class="sticky-corner-fold" aria-hidden="true"></span>
+                        </div>
+                    </article>
+
+                    <!-- EXP #03 (2025 - 2026) -->
+                    <article class="sticky-note exp-sticky note-sky lg:mt-16 cursor-pointer" style="--rot: -2.4deg;" data-exp-step="3" role="button" tabindex="0">
+                        <span id="pin-exp-3" class="pushpin pushpin-red left-1/2 -translate-x-1/2 top-1"></span>
+                        <div class="sticky-note-sheet">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-red-900 border-b border-stone-800/20 pb-1">
+                                <span>STEP #03</span>
+                                <span>2025 – 2026</span>
+                            </div>
+                            <h3 class="font-hand text-[23px] font-bold text-stone-900 leading-tight mt-2">
+                                Design &amp; Documentation Staff
+                            </h3>
+                            <p class="text-[11px] font-bold text-stone-700 mt-0.5">
+                                CAMPUS EXPO SMAPA
+                            </p>
+                            <p class="font-note text-[13px] text-stone-800 leading-snug mt-2">
+                                Merancang identitas visual acara, grafis publikasi media sosial, poster promosi, dan menangani dokumentasi fotografi kegiatan.
+                            </p>
+                            <div class="mt-3 pt-2 border-t border-dashed border-stone-800/25 flex items-center justify-between text-[10px] font-bold text-red-950">
+                                <span>📷 3 FOTO DOKUMENTASI</span>
+                                <span>LIHAT GALERI →</span>
+                            </div>
+                            <span class="sticky-corner-fold" aria-hidden="true"></span>
+                        </div>
+                    </article>
+
+                    <!-- EXP #04 (Sep 2026 - Sekarang) -->
+                    <article class="sticky-note exp-sticky note-sage lg:col-start-1 lg:ml-12 cursor-pointer" style="--rot: 2.2deg;" data-exp-step="4" role="button" tabindex="0">
+                        <span id="pin-exp-4" class="pushpin pushpin-red left-1/2 -translate-x-1/2 top-1"></span>
+                        <div class="sticky-note-sheet">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-red-900 border-b border-stone-800/20 pb-1">
+                                <span>STEP #04 • ACTIVE</span>
+                                <span>Sep 2026 – Kini</span>
+                            </div>
+                            <h3 class="font-hand text-[23px] font-bold text-stone-900 leading-tight mt-2">
+                                Coach Robotik
+                            </h3>
+                            <p class="text-[11px] font-bold text-stone-700 mt-0.5">
+                                SD Muhammadiyah 4 Pucang Surabaya
+                            </p>
+                            <p class="font-note text-[13px] text-stone-800 leading-snug mt-2">
+                                Mengenalkan dasar logika pemrograman kepada siswa dan melatih strategi rute terpendek menggunakan Maze-Solving Robot.
+                            </p>
+                            <div class="mt-3 pt-2 border-t border-dashed border-stone-800/25 flex items-center justify-between text-[10px] font-bold text-red-950">
+                                <span>📷 3 FOTO DOKUMENTASI</span>
+                                <span>LIHAT GALERI →</span>
+                            </div>
+                            <span class="sticky-corner-fold" aria-hidden="true"></span>
+                        </div>
+                    </article>
+
+                    <!-- EXP #05 (Nov 2026 - Sekarang) -->
+                    <article class="sticky-note exp-sticky note-rose col-span-2 max-w-[56%] mx-auto md:col-span-1 md:max-w-none md:mx-0 md:mt-8 lg:col-span-2 lg:max-w-sm lg:ml-8 cursor-pointer" style="--rot: -1.8deg;" data-exp-step="5" role="button" tabindex="0">
+                        <span id="pin-exp-5" class="pushpin pushpin-red left-1/2 -translate-x-1/2 top-1"></span>
+                        <div class="sticky-note-sheet">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-red-900 border-b border-stone-800/20 pb-1">
+                                <span>STEP #05 • PRESENT</span>
+                                <span>Nov 2026 – Kini</span>
+                            </div>
+                            <h3 class="font-hand text-[23px] font-bold text-stone-900 leading-tight mt-2">
+                                Japanese Language Trainee
+                            </h3>
+                            <p class="text-[11px] font-bold text-stone-700 mt-0.5">
+                                JAPAN CREATE, LTD. (× PENS)
+                            </p>
+                            <p class="font-note text-[13px] text-stone-800 leading-snug mt-2">
+                                Mengikuti pelatihan intensif Bahasa Jepang (persiapan JLPT) serta budaya komunikasi industri Jepang bekerja sama dengan PENS.
+                            </p>
+                            <div class="mt-3 pt-2 border-t border-dashed border-stone-800/25 flex items-center justify-between text-[10px] font-bold text-red-950">
+                                <span>📷 3 FOTO DOKUMENTASI</span>
+                                <span>LIHAT GALERI →</span>
+                            </div>
+                            <span class="sticky-corner-fold" aria-hidden="true"></span>
+                        </div>
+                    </article>
+
+                </div>
             </div>
         </section>
 
-        <!-- PROJECTS SECTION -->
-        <!-- <section id="projects" class="py-12 sm:py-16">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <div>
-                    <h2 data-i18n="section.projects" class="text-2xl sm:text-[28px] font-bold tracking-tight text-ios-text">
-                        Proyek
+        <!-- ==================================================================
+             BAGIAN 4: REKOMENDASI BUKU BACAAN DARI ZELCY (READING DESK)
+             ================================================================== -->
+        <section id="books" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 border-t border-emerald-200/10">
+            <div class="max-w-6xl mx-auto">
+
+                <!-- Section Header -->
+                <div class="mb-12 sm:mb-14">
+                    <div class="section-pin-badge mb-3">
+                        <span id="pin-books-hub" class="pushpin pushpin-red left-2.5 top-1/2 -translate-y-1/2"></span>
+                        <span>Board #04 — Personal Reading List</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-emerald-50">
+                        Rekomendasi Buku Bacaan dari Saya
                     </h2>
-                    <p data-i18n="section.projectsSub" class="text-[14px] text-ios-secondary mt-1">
-                        Beberapa proyek sistem tertanam, robotika, dan aplikasi yang pernah saya kerjakan.
+                    <p class="font-note text-base sm:text-lg text-emerald-100/75 mt-1 max-w-2xl">
+                        Empat buku pilihan yang menempa ketangguhan mental, cara bernalar materialis-logis, serta kepekaan saya dalam memahami sisi gelap realitas dan kerapuhan manusia.
                     </p>
-                </div> -->
-
-                <!-- iOS Segmented Control Filter -->
-                <!-- <div class="segmented-control text-[13px] self-start sm:self-auto" role="tablist">
-                    <button type="button" data-filter="all" class="filter-tab segmented-btn active px-3.5 py-1.5" data-i18n="filter.all">
-                        Semua
-                    </button>
-                    <button type="button" data-filter="embedded" class="filter-tab segmented-btn px-3.5 py-1.5" data-i18n="filter.embedded">
-                        Embedded &amp; Robotika
-                    </button>
-                    <button type="button" data-filter="web" class="filter-tab segmented-btn px-3.5 py-1.5" data-i18n="filter.web">
-                        Web &amp; Aplikasi
-                    </button>
                 </div>
-            </div> -->
 
-            <!-- Minimalist Cards Grid -->
-            <!-- <div id="projects-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"> -->
-                <!-- Populated by JavaScript -->
-            <!-- </div>
-        </section> -->
+                <!-- Grid Buku + Kartu Alasan Rekomendasi (Dirender dari js/board.js) -->
+                <div id="books-grid" class="grid grid-cols-2 lg:grid-cols-2 gap-3.5 sm:gap-10">
+                    <!-- Populated dynamically by js/board.js -->
+                </div>
 
-        <!-- SKILLS SECTION -->
-        <!-- <section id="skills" class="py-12 sm:py-16">
-            <div class="mb-6">
-                <h2 data-i18n="section.skills" class="text-2xl sm:text-[28px] font-bold tracking-tight text-ios-text">
-                    Keahlian
-                </h2>
-                <p data-i18n="section.skillsSub" class="text-[14px] text-ios-secondary mt-1">
-                    Perangkat keras, bahasa pemrograman, desain, serta bahasa yang dikuasai.
-                </p>
             </div>
+        </section>
 
-            <div id="skills-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"> -->
-                <!-- Populated by JavaScript -->
-            <!-- </div>
-        </section> -->
+        <!-- ==================================================================
+             BAGIAN 5: PAPAN PESAN PENGUNJUNG (PUBLIC STICKY NOTES GUESTBOOK)
+             ================================================================== -->
+        <section id="guestbook" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 border-t border-emerald-200/10">
+            <div class="max-w-6xl mx-auto">
 
-        
-        <!-- EXPERIENCE TIMELINE SECTION -->
-        <section id="experience" class="py-12 sm:py-16">
-            <div class="mb-8">
-                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-400/90 block mb-1.5">02 / CHRONICLE</span>
-                <h2 data-i18n="section.experience" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                    Pengalaman
-                </h2>
-                <p data-i18n="section.experienceSub" class="text-[14px] text-slate-400 mt-1">
-                    Perjalanan di riset robotika, pengajaran, pelatihan bahasa Jepang, dan kepemimpinan organisasi.
-                </p>
-            </div>
+                <!-- Section Header -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <div class="section-pin-badge mb-3">
+                            <span id="pin-gb-hub" class="pushpin pushpin-red left-2.5 top-1/2 -translate-y-1/2"></span>
+                            <span>Board #05 — Visitor Sticky Wall</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-emerald-50">
+                            Tinggalkan Pesan di Papan
+                        </h2>
+                        <p class="font-note text-base sm:text-lg text-emerald-100/75 mt-1">
+                            Siapa pun boleh menempelkan salam, kesan, saran, atau pesan anonim langsung ke meja kerja saya.
+                        </p>
+                    </div>
 
-            <div class="glass-card rounded-3xl p-6 sm:p-8">
-                <div id="experience-container" class="relative space-y-8 before:absolute before:inset-y-2 before:left-[7px] before:w-[1px] before:bg-gradient-to-b before:from-indigo-400/50 before:via-white/10 before:to-transparent">
-                    <!-- Populated by JavaScript -->
+                    <!-- <span id="guestbook-mode-badge" class="self-start sm:self-auto px-3 py-1 rounded bg-[#07120d]/85 border border-emerald-200/20 text-[10.5px] text-emerald-200/80">
+                        STATUS // READY
+                    </span> -->
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+
+                    
+                    <!-- Right (9 Cols): Wall of Visitor Sticky Notes -->
+                    <div class="lg:col-span-9">
+                        <div id="guestbook-wall" class="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-7 sm:gap-x-7 sm:gap-y-10">
+                            <!-- Diisi dinamis oleh js/guestbook.js -->
+                        </div>
+                    </div>
+
+                    <!-- Left (3 Cols Desktop / Compact Mini-Notepad Mobile): Form to Pin a New Sticky Note -->
+                    <div class="lg:col-span-3 flex justify-center lg:justify-start">
+                        <form id="guestbook-form" class="guestbook-pad paper-texture w-full max-w-[228px] sm:max-w-[255px] p-3.5 sm:p-4 space-y-2.5" autocomplete="off">
+                            <span id="pin-gb-form" class="pushpin pushpin-yellow right-3.5 top-1.5"></span>
+
+                            <div class="border-b border-stone-800/20 pb-1.5">
+                                <span class="text-[8.5px] font-bold tracking-widest text-red-900 uppercase block">
+                                    MINI NOTEPAD
+                                </span>
+                                <h3 class="font-hand text-xl font-bold text-stone-900 leading-tight">
+                                    Tulis Pesan Singkat
+                                </h3>
+                            </div>
+
+                            <!-- Honeypot anti-bot field (hidden from real humans) -->
+                            <div class="hidden" aria-hidden="true">
+                                <label for="gb-website-hp">Jangan diisi</label>
+                                <input type="text" id="gb-website-hp" name="website_hp" tabindex="-1">
+                            </div>
+
+                            <!-- Name / Alias -->
+                            <div>
+                                <label for="gb-name" class="block text-[9px] font-bold uppercase tracking-wider text-stone-700 mb-0.5">
+                                    Nama <span class="font-normal text-stone-500">(Opsional)</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="gb-name"
+                                    maxlength="32"
+                                    placeholder="Anonim"
+                                    class="guestbook-input font-mono-tech"
+                                >
+                            </div>
+
+                            <!-- Message -->
+                            <div>
+                                <div class="flex items-center justify-between mb-0.5">
+                                    <label for="gb-message" class="text-[9px] font-bold uppercase tracking-wider text-stone-700">
+                                        Pesan *
+                                    </label>
+                                    <span id="gb-char-count" class="text-[9px] text-stone-600">0/160</span>
+                                </div>
+                                <textarea
+                                    id="gb-message"
+                                    rows="2"
+                                    maxlength="160"
+                                    required
+                                    placeholder="Tulis salam atau kesan..."
+                                    class="guestbook-input font-note text-[14px] resize-none"
+                                ></textarea>
+                            </div>
+
+                            <!-- Sticky Note Color Picker -->
+                            <div>
+                                <span class="block text-[9px] font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                                    Warna Kertas
+                                </span>
+                                <div id="gb-color-picker" class="flex items-center justify-between gap-1.5" role="radiogroup" aria-label="Pilih warna sticky note">
+                                    <button type="button" data-color="canary" aria-label="Kuning" class="color-swatch-btn is-selected" style="background:#ebd073;"></button>
+                                    <button type="button" data-color="sage" aria-label="Hijau Sage" class="color-swatch-btn" style="background:#c6d8b8;"></button>
+                                    <button type="button" data-color="sky" aria-label="Biru Muda" class="color-swatch-btn" style="background:#bdd4de;"></button>
+                                    <button type="button" data-color="rose" aria-label="Merah Muda" class="color-swatch-btn" style="background:#e2b8b3;"></button>
+                                    <button type="button" data-color="amber" aria-label="Oranye Hangat" class="color-swatch-btn" style="background:#eab985;"></button>
+                                    <button type="button" data-color="kraft" aria-label="Cokelat Kraft" class="color-swatch-btn" style="background:#dcc7a1;"></button>
+                                </div>
+                            </div>
+
+                            <!-- Submit Feedback Message -->
+                            <p id="gb-feedback" class="hidden text-[10px] font-semibold py-1 px-2 rounded-sm"></p>
+
+                            <!-- Submit Button -->
+                            <button
+                                type="submit"
+                                id="gb-submit-btn"
+                                class="w-full py-2 px-3 bg-red-900 hover:bg-red-800 disabled:opacity-50 text-[#f3eee3] text-[10.5px] font-bold uppercase tracking-wider rounded-sm shadow transition-colors cursor-pointer"
+                            >
+                                📌 Tempel Catatan
+                            </button>
+                        </form>
+                    </div>
+
+
                 </div>
             </div>
         </section>
 
-         <section id="skills" class="py-12 sm:py-16">
-            <div class="mb-8">
-                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-400/90 block mb-1.5">03 / CAPABILITIES</span>
-                <h2 data-i18n="section.skills" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                    Keahlian &amp; Teknologi
-                </h2>
-                <p data-i18n="section.skillsSub" class="text-[14px] text-slate-400 mt-1">
-                    Perangkat keras, bahasa pemrograman, desain visual, dan kemampuan bahasa.
-                </p>
-            </div>
+        <!-- ==================================================================
+             BAGIAN 6: FOOTER — SOBEKAN BUKU CATATAN (TORN NOTEBOOK SHEET)
+             ================================================================== -->
+        <footer id="contact" class="relative z-20 pt-10 pb-20 px-4 sm:px-8 lg:px-12">
+            <div class="max-w-4xl mx-auto">
+                <div class="torn-notebook-wrap">
+                    <!-- Masking Tape & Pushpin Anchoring the Torn Sheet -->
+                    <span class="pushpin pushpin-red left-1/2 -translate-x-1/2 -top-2"></span>
+                    <span class="masking-tape w-24 -top-2.5 left-10 -rotate-3 z-30"></span>
+                    <span class="masking-tape w-24 -top-2.5 right-10 rotate-3 z-30"></span>
 
-            <div id="skills-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Populated by JavaScript -->
-            </div>
-        </section>
+                    <!-- Torn Ruled Notebook Sheet -->
+                    <div class="torn-notebook-sheet">
+                        <!-- Left Spiral Ring Torn Holes Strip -->
+                        <div class="notebook-spiral-holes" aria-hidden="true"></div>
 
-         <footer class="pt-5 pb-16 sm:pt-14 sm:pb-20">
-            <div class="glass-card rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                <div class="space-y-1.5 max-w-md">
-                    <h2 data-i18n="footer.title" class="text-xl font-bold tracking-tight text-white">
-                        Mari Berdiskusi &amp; Berkolaborasi
-                    </h2>
-                    <p data-i18n="footer.desc" class="text-[14px] text-slate-400 leading-relaxed">
-                        Tertarik membahas proyek embedded systems, robotika, pengembangan perangkat lunak, atau peluang kolaborasi? Silakan hubungi saya.
-                    </p>
-                </div>
+                        <!-- Notebook Top Header Box (Page / Date) -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-red-800/35 text-[10.5px] text-stone-600">
+                            <span class="font-bold tracking-widest uppercase text-stone-700">
+                                LAB NOTEBOOK // TORN SHEET #06
+                            </span>
+                            <div class="flex items-center gap-3">
+                                <span>LOC: SURABAYA, ID</span>
+                                <span class="rubber-stamp text-[9px]">OPEN TO COLLAB</span>
+                            </div>
+                        </div>
 
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                    <a href="https://www.linkedin.com/in/zelcy-wiluarta/" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-white text-[13px] font-medium transition-all">
-                        <svg class="w-4 h-4 fill-current text-indigo-300" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                        </svg>
-                        <span>LinkedIn</span>
-                    </a>
+                        <!-- Main Contact Body on Ruled Lines -->
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 py-1">
+                            <div class="space-y-1.5 max-w-xl">
+                                <h2 class="font-hand text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
+                                    Mari Terhubung — Diskusi &amp; Kolaborasi!
+                                </h2>
+                                <p class="font-note text-[15.5px] text-stone-800 leading-[30px]">
+                                    Tertarik ngobrol soal <em>embedded systems</em>, robotika, aplikasi web/mobile, atau sekadar menyapa? Hubungi saya lewat kanal berikut:
+                                </p>
+                            </div>
 
-                    <a href="https://github.com/Jeul-Si-666" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-white text-[13px] font-medium transition-all">
-                        <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                        </svg>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </div>
+                            <!-- Stamped Contact Buttons -->
+                            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                                <a
+                                    href="https://www.linkedin.com/in/zelcy-wiluarta/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-900 hover:bg-red-800 text-[#f6f0e1] font-bold text-xs tracking-wider uppercase rounded-sm shadow transition-colors"
+                                >
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                    </svg>
+                                    <span>LinkedIn</span>
+                                </a>
 
-            <div class="mt-8 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-slate-500">
-                <span>© 2026 Zelcy Wiluarta • Politeknik Elektronika Negeri Surabaya</span>
-                <div class="flex items-center gap-5">
-                    <a href="https://www.linkedin.com/in/zelcy-wiluarta/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">LinkedIn</a>
-                    <a href="https://github.com/Jeul-Si-666" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
-                    <a href="#" class="hover:text-slate-300 transition-colors" data-i18n="footer.top">Kembali ke atas ↑</a>
+                                <a
+                                    href="https://github.com/Jeul-Si-666"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 px-4 py-2.5 bg-stone-900 hover:bg-stone-800 text-[#f6f0e1] font-semibold text-xs tracking-wider uppercase rounded-sm shadow transition-colors"
+                                >
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Scribbled Margin Signature & Back to Top -->
+                        <div class="mt-6 pt-3 border-t border-dashed border-stone-700/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-700">
+                            <span class="font-hand text-xl text-stone-800">
+                                © 2026 Zelcy Wiluarta — Teknik Komputer PENS
+                            </span>
+                            <a href="#intro" class="font-bold text-red-900 hover:underline tracking-wider uppercase text-[11px]">
+                                ↑ Kembali ke Atas Papan
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </footer>
 
-        
-
-        <!-- CONTACT & FOOTER -->
-        <!-- <footer id="contact" class="pt-12 pb-16 sm:pt-16 sm:pb-20">
-            <div class="ios-card p-7 sm:p-10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="space-y-1.5 max-w-md">
-                    <h2 data-i18n="contact.title" class="text-xl sm:text-2xl font-bold tracking-tight text-ios-text">
-                        Mari Terhubung
-                    </h2>
-                    <p data-i18n="contact.desc" class="text-[14px] text-ios-secondary leading-relaxed">
-                        Terbuka untuk diskusi seputar proyek embedded systems, robotika, pengembangan web, maupun peluang kolaborasi.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0"> -->
-                    <!-- LinkedIn Button -->
-                    <!-- <a href="https://www.linkedin.com/in/zelcy-wiluarta/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-blue hover:bg-ios-blueHover text-white text-[14px] font-medium transition-colors">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                        </svg>
-                        <span>LinkedIn</span>
-                    </a> -->
-
-                    <!-- GitHub Button -->
-                    <!-- <a href="https://github.com/Jeul-Si-666" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ios-pill hover:bg-black/10 text-ios-text text-[14px] font-medium transition-colors">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                        </svg>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </div> -->
-
-            <!-- <div class="mt-8 pt-6 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-ios-tertiary">
-                <span>© 2026 Zelcy Wiluarta • Teknik Komputer PENS</span>
-                <div class="flex items-center space-x-5">
-                    <a href="https://www.linkedin.com/in/zelcy-wiluarta/" target="_blank" rel="noopener noreferrer" class="hover:text-ios-text transition-colors">LinkedIn</a>
-                    <a href="https://github.com/Jeul-Si-666" target="_blank" rel="noopener noreferrer" class="hover:text-ios-text transition-colors">GitHub</a>
-                    <a href="#" class="hover:text-ios-text transition-colors" data-i18n="footer.top">Kembali ke atas</a>
-                </div>
-            </div>
-        </footer> -->
-
     </main>
 
-    <!-- Frosted Glass Detail Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-6 glass-modal-backdrop" role="dialog" aria-modal="true">
-        <div class="glass-modal-panel w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto relative">
-            <!-- Mobile Sheet Pill -->
-            <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5 sm:hidden"></div>
+    <!-- ======================================================================
+         CASE FILE MODAL (MAP BERKAS PROYEK SAAT POLAROID DIKLIK)
+         ====================================================================== -->
+    <div
+        id="case-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 case-modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+    >
+        <div class="case-folder paper-texture w-full max-w-xl p-5 sm:p-7 mt-6 max-h-[88vh] overflow-y-auto">
+            <div id="modal-tab-code" class="case-folder-tab">
+                CASE FILE // #PRJ-01
+            </div>
 
-            <!-- Close Icon Button -->
-            <button onclick="closeModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.1] flex items-center justify-center text-slate-400 hover:text-white transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
+            <button
+                type="button"
+                id="modal-close-btn"
+                aria-label="Tutup Berkas"
+                class="absolute top-3.5 right-4 px-2.5 py-1 bg-stone-900/10 hover:bg-red-900 hover:text-white text-stone-800 text-[11px] font-bold tracking-wider border border-stone-800/30 rounded-sm transition-colors"
+            >
+                [X] CLOSE
             </button>
 
-            <div id="modal-body" class="space-y-5">
-                <!-- Populated dynamically -->
+            <div id="modal-content-body" class="space-y-4">
+                <!-- Diisi dinamis oleh js/board.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         EXPERIENCE PHOTO GALLERY MODAL (GALERI FOTO & CERITA PENGALAMAN)
+         ====================================================================== -->
+    <div
+        id="exp-gallery-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 case-modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exp-modal-title"
+    >
+        <div class="case-folder paper-texture w-full max-w-3xl p-4 sm:p-7 mt-6 max-h-[90vh] overflow-y-auto">
+            <div id="exp-modal-tab" class="case-folder-tab">
+                PHOTO ARCHIVE // STEP #01
+            </div>
+
+            <button
+                type="button"
+                id="exp-modal-close-btn"
+                aria-label="Tutup Galeri Pengalaman"
+                class="absolute top-3.5 right-4 px-2.5 py-1 bg-stone-900/10 hover:bg-red-900 hover:text-white text-stone-800 text-[11px] font-bold tracking-wider border border-stone-800/30 rounded-sm transition-colors"
+            >
+                [X] CLOSE
+            </button>
+
+            <div id="exp-modal-body" class="space-y-5">
+                <!-- Diisi dinamis oleh js/board.js -->
             </div>
         </div>
     </div>

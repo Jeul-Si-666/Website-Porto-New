@@ -1,136 +1,1644 @@
+/* ==========================================================================
+   TACTILE INVESTIGATION & MAKER'S DESK — STRUCTURED VERTICAL BOARD
+   Dark Cutting Mat + Precision Rulers + Polaroids + Sticky Notes + Red Strings
+   ========================================================================== */
+
 :root {
-            --bg-deep: #06070B;
-            --glass-bg: rgba(255, 255, 255, 0.035);
-            --glass-bg-hover: rgba(255, 255, 255, 0.055);
-            --glass-border: rgba(255, 255, 255, 0.085);
-            --glass-specular: rgba(255, 255, 255, 0.16);
-        }
+    --mat-base: #0d1b15;
+    --mat-darker: #07110d;
+    --mat-grid-major: rgba(163, 217, 185, 0.13);
+    --mat-grid-mid: rgba(163, 217, 185, 0.075);
+    --mat-grid-minor: rgba(163, 217, 185, 0.038);
+    --mat-ruler-bg: rgba(8, 19, 14, 0.92);
+    --mat-ruler-line: rgba(182, 224, 198, 0.32);
 
-        body {
-            background-color: var(--bg-deep);
-            color: #F1F5F9;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+    --paper-polaroid: #f3eee3;
+    --paper-dossier: #ece2ce;
+    --paper-manila: #e6d4b3;
+    --ink-dark: #1c1917;
 
-        /* Subtle SVG Film Grain Noise Overlay */
-        .noise-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            pointer-events: none;
-            opacity: 0.032;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
+    --string-crimson: #cc2929;
+    --string-glow: #ff4747;
 
-        /* Floating Frosted Glass Navbar */
-        .frosted-nav {
-            background: rgba(10, 12, 18, 0.65);
-            backdrop-filter: saturate(180%) blur(22px);
-            -webkit-backdrop-filter: saturate(180%) blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-        }
+    --cursor-x: 50vw;
+    --cursor-y: 35vh;
+}
 
-        /* True Frosted Glass Surface with Specular Rim & Spotlight */
-        .glass-card {
-            position: relative;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-top-color: var(--glass-specular);
-            border-left-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .glass-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(
-                520px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-                rgba(129, 140, 248, 0.11),
-                rgba(56, 189, 248, 0.04) 40%,
-                transparent 75%
+html {
+    scroll-behavior: smooth;
+    background-color: var(--mat-base);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--mat-base);
+    color: var(--ink-dark);
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-hand {
+    font-family: 'Caveat', 'Kalam', cursive;
+}
+
+.font-note {
+    font-family: 'Kalam', 'Caveat', cursive;
+}
+
+.font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================================================
+   1. DARK CUTTING MAT, AMBIENT LAMP LIGHT & PRECISION RULERS
+   ========================================================================== */
+
+.cutting-mat {
+    background-color: var(--mat-base);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% 18%, rgba(235, 196, 130, 0.09) 0%, rgba(13, 27, 21, 0.25) 55%, rgba(5, 12, 9, 0.82) 100%),
+        linear-gradient(to right, var(--mat-grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mat-grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--mat-grid-mid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mat-grid-mid) 1px, transparent 1px),
+        linear-gradient(to right, var(--mat-grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mat-grid-minor) 1px, transparent 1px);
+    background-size:
+        100% 100%,
+        100px 100px,
+        100px 100px,
+        50px 50px,
+        50px 50px,
+        10px 10px,
+        10px 10px;
+    background-attachment: fixed, local, local, local, local, local, local;
+}
+
+/* Subtle warm lamp spotlight following pointer */
+.cursor-lamp {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 36;
+    background: radial-gradient(
+        520px circle at var(--cursor-x) var(--cursor-y),
+        rgba(255, 214, 150, 0.085) 0%,
+        rgba(255, 196, 120, 0.03) 38%,
+        transparent 70%
+    );
+}
+
+/* ==========================================================================
+   1B. ANIMATED ELECTRONIC WORKBENCH COMPONENTS (BACKGROUND LAYER)
+   ========================================================================== */
+
+.workbench-components-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.wb-comp-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+.wb-comp-floater {
+    display: block;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.62));
+    opacity: var(--comp-opacity, 0.42);
+    will-change: transform;
+}
+
+.wb-float-a {
+    animation: wbDriftA var(--float-dur, 16s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+.wb-float-b {
+    animation: wbDriftB var(--float-dur, 20s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+.wb-float-c {
+    animation: wbDriftC var(--float-dur, 18s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+.wb-spin-slow {
+    animation: wbSpinSlow var(--float-dur, 34s) linear infinite;
+}
+
+.solder-tip-glow {
+    animation: solderHeatPulse 2.8s ease-in-out infinite;
+}
+
+.solder-smoke-path {
+    stroke-dasharray: 18 10;
+    animation: smokeWisp 3.6s linear infinite;
+}
+
+.led-bulb-glow {
+    animation: ledBlinkSoft 3.4s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes wbDriftA {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(var(--base-rot, 0deg));
+    }
+    50% {
+        transform: translate3d(14px, -18px, 0) rotate(calc(var(--base-rot, 0deg) + 9deg));
+    }
+}
+
+@keyframes wbDriftB {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(var(--base-rot, 0deg));
+    }
+    33% {
+        transform: translate3d(-16px, 12px, 0) rotate(calc(var(--base-rot, 0deg) - 8deg));
+    }
+    66% {
+        transform: translate3d(10px, 20px, 0) rotate(calc(var(--base-rot, 0deg) + 6deg));
+    }
+}
+
+@keyframes wbDriftC {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(var(--base-rot, 0deg));
+    }
+    50% {
+        transform: translate3d(-12px, -22px, 0) rotate(calc(var(--base-rot, 0deg) - 11deg));
+    }
+}
+
+@keyframes wbSpinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes solderHeatPulse {
+    0%, 100% {
+        opacity: 0.72;
+        filter: drop-shadow(0 0 4px rgba(251, 146, 60, 0.6));
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.95));
+    }
+}
+
+@keyframes smokeWisp {
+    from {
+        stroke-dashoffset: 56;
+        opacity: 0.22;
+    }
+    50% {
+        opacity: 0.55;
+    }
+    to {
+        stroke-dashoffset: 0;
+        opacity: 0.22;
+    }
+}
+
+@keyframes ledBlinkSoft {
+    0%, 100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wb-float-a,
+    .wb-float-b,
+    .wb-float-c,
+    .wb-spin-slow,
+    .solder-smoke-path {
+        animation: none !important;
+    }
+}
+
+/* Film & paper matte grain overlay */
+.desk-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 55;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Precision Top & Left Cutting Mat Rulers */
+.ruler-corner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 28px;
+    z-index: 48;
+    background: #07120d;
+    border-right: 1px solid var(--mat-ruler-line);
+    border-bottom: 1px solid var(--mat-ruler-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5px;
+    color: rgba(190, 230, 204, 0.72);
+    user-select: none;
+}
+
+.ruler-top {
+    position: fixed;
+    top: 0;
+    left: 30px;
+    right: 0;
+    height: 28px;
+    z-index: 47;
+    background-color: var(--mat-ruler-bg);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--mat-ruler-line);
+    background-image:
+        repeating-linear-gradient(to right, rgba(182, 224, 198, 0.42) 0px, rgba(182, 224, 198, 0.42) 1px, transparent 1px, transparent 50px),
+        repeating-linear-gradient(to right, rgba(182, 224, 198, 0.18) 0px, rgba(182, 224, 198, 0.18) 1px, transparent 1px, transparent 10px);
+    background-size: 100% 11px, 100% 5px;
+    background-position: left bottom, left bottom;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ruler-left {
+    position: fixed;
+    top: 28px;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    z-index: 47;
+    background-color: var(--mat-ruler-bg);
+    backdrop-filter: blur(6px);
+    border-right: 1px solid var(--mat-ruler-line);
+    background-image:
+        repeating-linear-gradient(to bottom, rgba(182, 224, 198, 0.42) 0px, rgba(182, 224, 198, 0.42) 1px, transparent 1px, transparent 50px),
+        repeating-linear-gradient(to bottom, rgba(182, 224, 198, 0.18) 0px, rgba(182, 224, 198, 0.18) 1px, transparent 1px, transparent 10px);
+    background-size: 11px 100%, 5px 100%;
+    background-position: right top, right top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ruler-mark-x {
+    position: absolute;
+    top: 3px;
+    font-size: 8.5px;
+    color: rgba(190, 230, 204, 0.62);
+    transform: translateX(4px);
+}
+
+.ruler-mark-y {
+    position: absolute;
+    left: 3px;
+    font-size: 8px;
+    color: rgba(190, 230, 204, 0.62);
+    transform: translateY(2px);
+}
+
+/* ==========================================================================
+   1C. FILE CLIP & PAPERCLIP BOARD NAVIGATION (TOP-RIGHT)
+   ========================================================================== */
+
+.file-clip-nav-wrap {
+    position: fixed;
+    top: 18px;
+    right: 14px;
+    z-index: 49;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+}
+
+.bulldog-clip-head {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bulldog-wire-ears {
+    display: block;
+    margin-bottom: -2px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.bulldog-clamp-bar {
+    width: calc(100% + 8px);
+    height: 16px;
+    padding: 0 10px;
+    background: linear-gradient(180deg, #323a36 0%, #171c1a 58%, #0d110f 85%, #47534e 100%);
+    border: 1px solid rgba(203, 213, 225, 0.28);
+    border-radius: 3px 3px 2px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.bulldog-rivet {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #f1f5f9, #64748b 75%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.file-clip-tabs-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 3px;
+    margin-top: -2px;
+    padding: 0 3px;
+}
+
+.file-clip-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 9px 7px 9px;
+    background: linear-gradient(180deg, #dfd0b2 0%, #ece0c8 30%, #e2d2b3 100%);
+    color: #29221a;
+    border: 1px solid rgba(92, 74, 48, 0.48);
+    border-top: none;
+    border-bottom: 3px solid var(--tab-accent, #b91c1c);
+    border-radius: 0 0 4px 4px;
+    text-decoration: none;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.4),
+        inset 0 3px 5px rgba(0, 0, 0, 0.18);
+    transform: translateY(0) rotate(var(--slip-rot, 0deg));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.22s ease;
+}
+
+.file-clip-tab:nth-child(odd) {
+    --slip-rot: -0.7deg;
+}
+
+.file-clip-tab:nth-child(even) {
+    --slip-rot: 0.7deg;
+}
+
+/* Realistic metallic wire paperclip gripping each slip */
+.wire-paperclip {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    width: 6px;
+    height: 14px;
+    border: 1.35px solid rgba(100, 116, 139, 0.78);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    pointer-events: none;
+    box-shadow: 0.5px 0.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+.wire-paperclip::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 1px;
+    right: 1px;
+    bottom: 2px;
+    border: 1.1px solid rgba(100, 116, 139, 0.65);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+}
+
+.file-clip-tab .tab-num {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: var(--tab-accent, #991b1b);
+    line-height: 1;
+    align-self: flex-start;
+}
+
+.file-clip-tab .tab-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+    margin-top: 2px;
+}
+
+.file-clip-tab:hover {
+    transform: translateY(5px) rotate(0deg);
+    background: #faf5e8;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.52);
+}
+
+.file-clip-tab.is-active {
+    transform: translateY(6px) rotate(0deg);
+    background: #fcf8ee;
+    color: #14110e;
+    box-shadow:
+        0 9px 16px rgba(0, 0, 0, 0.58),
+        inset 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 767px) {
+    .file-clip-nav-wrap {
+        top: 10px;
+        right: 8px;
+    }
+
+    .bulldog-wire-ears {
+        width: 42px;
+        height: 11px;
+    }
+
+    .bulldog-clamp-bar {
+        height: 13px;
+    }
+
+    .file-clip-tab {
+        padding: 6px 6.5px 5px 6.5px;
+    }
+
+    .file-clip-tab .tab-label {
+        font-size: 8.5px;
+    }
+}
+
+/* ==========================================================================
+   2. DYNAMIC SVG RED STRINGS LAYER (RENDERED ON TOP OF FILES!)
+   ========================================================================== */
+
+#investigation-board {
+    position: relative;
+    padding-left: 30px;
+    padding-top: 28px;
+}
+
+#string-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Sits ABOVE cutting mat & background components, BEHIND file/note bodies so red strings NEVER cross text! */
+    z-index: 14;
+    overflow: visible;
+}
+
+.red-string-shadow {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.52);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    transition: opacity 0.28s ease;
+}
+
+.red-string {
+    fill: none;
+    stroke: var(--string-crimson);
+    stroke-width: 2.15;
+    stroke-linecap: round;
+    opacity: 0.86;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.28s ease, filter 0.25s ease;
+}
+
+.red-string.string-backbone {
+    stroke: #b92525;
+    stroke-width: 1.75;
+    opacity: 0.65;
+}
+
+.red-string.string-timeline {
+    stroke: #d62828;
+    stroke-width: 2.35;
+    opacity: 0.9;
+}
+
+.string-pin-knot {
+    fill: #991b1b;
+    stroke: #fca5a5;
+    stroke-width: 1;
+    transition: opacity 0.28s ease, r 0.2s ease;
+}
+
+/* Glowing & pulsing red string when connected file/note is hovered */
+.red-string.is-highlighted {
+    stroke: var(--string-glow);
+    stroke-width: 3.3;
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(255, 71, 71, 0.9));
+    stroke-dasharray: 10 5;
+    animation: stringFlow 0.85s linear infinite;
+}
+
+.red-string.is-dimmed,
+.red-string-shadow.is-dimmed,
+.string-pin-knot.is-dimmed {
+    opacity: 0.16;
+}
+
+@keyframes stringFlow {
+    from {
+        stroke-dashoffset: 30;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ==========================================================================
+   3. SHARED PHYSICAL PAPER, PUSHPINS, TAPE & STAMPS
+   ========================================================================== */
+
+.paper-texture {
+    background-image:
+        radial-gradient(rgba(120, 98, 66, 0.065) 1px, transparent 0),
+        linear-gradient(165deg, rgba(255, 255, 255, 0.34) 0%, rgba(0, 0, 0, 0.045) 100%);
+    background-size: 16px 16px, 100% 100%;
+}
+
+/* 3D Pushpins */
+.pushpin {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    z-index: 25;
+    pointer-events: none;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.65),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.45),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.55);
+}
+
+.pushpin::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.pushpin-red {
+    background: radial-gradient(circle at 35% 35%, #ff6b6b, #b91c1c 70%, #630c0c 100%);
+}
+
+.pushpin-yellow {
+    background: radial-gradient(circle at 35% 35%, #fde047, #ca8a04 72%, #713f12 100%);
+}
+
+/* Section Header: Handwritten Marker Highlighted on Torn Masking Tape */
+.section-pin-badge {
+    position: relative;
+    z-index: 22;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 22px 6px 36px;
+    font-family: 'Caveat', 'Kalam', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #1c1610;
+    transform: rotate(-1.5deg);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.52)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-pin-badge:hover {
+    transform: rotate(-0.3deg) scale(1.02);
+}
+
+/* Hand-torn serrated masking tape strip behind the text */
+.section-pin-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        repeating-linear-gradient(
+            75deg,
+            rgba(255, 255, 255, 0.08) 0px,
+            rgba(255, 255, 255, 0.08) 2px,
+            transparent 2px,
+            transparent 6px
+        ),
+        linear-gradient(180deg, rgba(242, 227, 188, 0.95) 0%, rgba(228, 208, 162, 0.92) 100%);
+    border-top: 1px solid rgba(255, 250, 235, 0.55);
+    border-bottom: 1px solid rgba(140, 112, 65, 0.35);
+    /* Jagged torn tape left & right edges */
+    clip-path: polygon(
+        4px 0%, 98% 1%, 100% 16%, 97.5% 33%, 100% 50%, 97.5% 67%, 100% 84%, 98% 100%,
+        3px 99%, 0% 83%, 3px 66%, 0% 50%, 3px 33%, 0% 16%
+    );
+}
+
+/* Warm highlighter marker swipe across the handwritten label */
+.section-pin-badge > span:not(.pushpin) {
+    position: relative;
+    padding: 0 6px;
+    background: linear-gradient(
+        102deg,
+        rgba(250, 204, 21, 0) 0%,
+        rgba(250, 204, 21, 0.62) 4%,
+        rgba(251, 191, 36, 0.48) 55%,
+        rgba(250, 204, 21, 0.66) 95%,
+        rgba(250, 204, 21, 0) 100%
+    );
+    border-radius: 3px;
+}
+
+.masking-tape {
+    position: absolute;
+    height: 22px;
+    background: rgba(232, 219, 186, 0.72);
+    border-left: 1px dashed rgba(130, 110, 75, 0.4);
+    border-right: 1px dashed rgba(130, 110, 75, 0.4);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+}
+
+.rubber-stamp {
+    display: inline-block;
+    border: 2px solid rgba(185, 28, 28, 0.75);
+    color: rgba(185, 28, 28, 0.88);
+    padding: 1px 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    transform: rotate(-3deg);
+}
+
+/* ==========================================================================
+   4. HERO DOSSIER & PROFILE POLAROID (SECTION 1 — FULL SCREEN)
+   ========================================================================== */
+
+.hero-dossier {
+    position: relative;
+    z-index: 20;
+    background-color: var(--paper-dossier);
+    border: 1px solid rgba(92, 74, 48, 0.42);
+    border-radius: 3px;
+    transform: rotate(-0.8deg);
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.68),
+        0 4px 12px rgba(0, 0, 0, 0.45),
+        inset 0 0 36px rgba(139, 109, 67, 0.14);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-dossier:hover {
+    transform: rotate(0deg);
+}
+
+.profile-polaroid {
+    position: relative;
+    z-index: 21;
+    background-color: var(--paper-polaroid);
+    padding: 14px 14px 20px 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+    transform: rotate(2.6deg);
+    box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.7),
+        0 5px 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.profile-polaroid:hover {
+    transform: rotate(0deg) translateY(-4px) scale(1.02);
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.82);
+}
+
+.profile-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.2;
+    background: #121b17;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.profile-photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(130deg, rgba(255, 255, 255, 0.12) 0%, transparent 42%, rgba(0, 0, 0, 0.32) 100%);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   5. PROJECT POLAROID + PAIRED STICKY NOTE CLUSTERS (SECTION 2)
+   ========================================================================== */
+
+.project-cluster {
+    position: relative;
+    z-index: 20;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+#projects-board.has-project-hover .project-cluster:not(.is-active-cluster) {
+    opacity: 0.4;
+    filter: saturate(0.7) brightness(0.86);
+}
+
+.polaroid-card {
+    position: relative;
+    background-color: var(--paper-polaroid);
+    padding: 13px 13px 18px 13px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    transform: rotate(var(--rot, -1.5deg));
+    box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.62),
+        0 4px 8px rgba(0, 0, 0, 0.4),
+        inset 0 0 18px rgba(168, 148, 114, 0.13);
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.polaroid-card:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.025);
+    box-shadow:
+        0 26px 50px rgba(0, 0, 0, 0.8),
+        0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.polaroid-photo {
+    position: relative;
+    width: 100%;
+    height: 148px;
+    background: #101715;
+    border: 1px solid rgba(0, 0, 0, 0.48);
+    overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.78);
+}
+
+.polaroid-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0%, transparent 45%, rgba(0, 0, 0, 0.36) 100%);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   6. STICKY NOTES (PROJECT NOTES & CHRONOLOGICAL EXPERIENCE NOTES)
+   ========================================================================== */
+
+.sticky-note {
+    --fold-size: 20px;
+    position: relative;
+    z-index: 21;
+    transform: rotate(var(--rot, 2.2deg));
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.sticky-note-sheet {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 20px 16px 22px 16px;
+    background: var(--note-bg, #ebd073);
+    color: #231f1a;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - var(--fold-size)),
+        calc(100% - var(--fold-size)) 100%,
+        0 100%
+    );
+    transition: clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(0, 0, 0, 0.06) 100%);
+}
+
+.sticky-corner-fold {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: var(--fold-size);
+    height: var(--fold-size);
+    background: linear-gradient(
+        135deg,
+        var(--note-fold, #cbb04f) 0%,
+        var(--note-fold, #cbb04f) 48%,
+        rgba(0, 0, 0, 0.26) 52%,
+        transparent 54%
+    );
+    box-shadow: -3px -3px 6px rgba(0, 0, 0, 0.22);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+/* Fold opens wider on hover! */
+.sticky-note:hover {
+    --fold-size: 36px;
+    transform: rotate(0deg) translateY(-4px) scale(1.025);
+}
+
+/* Muted Maker Sticky Palette */
+.note-canary { --note-bg: #ebd073; --note-fold: #cbb04f; }
+.note-sage   { --note-bg: #c6d8b8; --note-fold: #9fb68e; }
+.note-amber  { --note-bg: #eab985; --note-fold: #c99660; }
+.note-sky    { --note-bg: #bdd4de; --note-fold: #95b2bf; }
+.note-rose   { --note-bg: #e2b8b3; --note-fold: #bf908a; }
+.note-kraft  { --note-bg: #dcc7a1; --note-fold: #b8a076; }
+
+/* Folder Tab Filter Buttons */
+.folder-filter-btn {
+    padding: 7px 15px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #cbd5cb;
+    background: rgba(15, 33, 25, 0.85);
+    border: 1px solid rgba(182, 224, 198, 0.24);
+    border-radius: 7px 7px 2px 2px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.folder-filter-btn:hover {
+    background: #1c362a;
+    color: #ffffff;
+}
+
+.folder-filter-btn.active {
+    background: var(--paper-manila);
+    color: #1c1917;
+    border-color: #bfa67a;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   6A. BOOK RECOMMENDATIONS — 3D BOOK COVER & LIBRARY INDEX CARD
+   ========================================================================== */
+
+.book-rec-card {
+    position: relative;
+    z-index: 20;
+    background-color: #f3ecdc;
+    border: 1px solid rgba(92, 74, 48, 0.42);
+    border-radius: 3px;
+    padding: 18px;
+    box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.62),
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 0 28px rgba(139, 109, 67, 0.12);
+    transform: rotate(var(--rot, 0deg));
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    /* Subtle vintage library card ruled lines */
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 25px,
+            rgba(168, 142, 104, 0.18) 25px,
+            rgba(168, 142, 104, 0.18) 26px
+        );
+}
+
+.book-rec-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow:
+        0 26px 48px rgba(0, 0, 0, 0.78),
+        0 8px 18px rgba(0, 0, 0, 0.48);
+}
+
+/* Physical 3D Hardcover/Paperback Book Object */
+.book-cover-3d {
+    position: relative;
+    width: 118px;
+    height: 170px;
+    flex-shrink: 0;
+    border-radius: 2px 5px 5px 2px;
+    background: var(--book-bg, #1e293b);
+    color: var(--book-ink, #f8fafc);
+    /* Page block thickness on right + bottom shadow */
+    box-shadow:
+        2px 0 0 #e7e2d5,
+        3px 0 0 #cfc8b8,
+        5px 0 0 #ebe6da,
+        6px 5px 14px rgba(0, 0, 0, 0.55);
+    overflow: visible;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-rec-card:hover .book-cover-3d {
+    transform: rotate(-2.5deg) scale(1.03);
+}
+
+/* Book Spine Crease on Left Edge */
+.book-cover-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(0, 0, 0, 0.35) 55%,
+        rgba(255, 255, 255, 0.12) 85%,
+        transparent 100%
+    );
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Crimson Ribbon Bookmark Hanging Out Bottom */
+.book-ribbon-mark {
+    position: absolute;
+    bottom: -10px;
+    left: 22px;
+    width: 11px;
+    height: 16px;
+    background: #b91c1c;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    z-index: 1;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+/* ==========================================================================
+   6B. PUBLIC GUESTBOOK NOTEPAD FORM & COLOR SWATCHES
+   ========================================================================== */
+
+.guestbook-pad {
+    position: relative;
+    z-index: 22;
+    background-color: var(--paper-dossier);
+    border: 1px solid rgba(92, 74, 48, 0.42);
+    border-top: 7px solid #3f2e21;
+    border-radius: 3px;
+    box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.62),
+        inset 0 0 22px rgba(139, 109, 67, 0.14);
+}
+
+.guestbook-input {
+    width: 100%;
+    background: rgba(255, 252, 244, 0.85);
+    border: 1px solid rgba(92, 74, 48, 0.35);
+    border-radius: 2px;
+    padding: 6px 9px;
+    color: #1c1917;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guestbook-input:focus {
+    border-color: #991b1b;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.15);
+    background: #ffffff;
+}
+
+.color-swatch-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 1.8px solid rgba(28, 25, 23, 0.28);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.color-swatch-btn:hover {
+    transform: scale(1.12);
+}
+
+.color-swatch-btn.is-selected {
+    border-color: #7f1d1d;
+    transform: scale(1.16);
+    box-shadow: 0 0 0 2px #f3eee3, 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes notePinDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-14px) scale(1.06) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(var(--rot, 0deg));
+    }
+}
+
+.guestbook-note-enter {
+    animation: notePinDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   6C. TORN NOTEBOOK PAGE FOOTER (SOBEKAN BUKU TULIS)
+   ========================================================================== */
+
+.torn-notebook-wrap {
+    position: relative;
+    transform: rotate(-0.7deg);
+    filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.7)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.torn-notebook-wrap:hover {
+    transform: rotate(0deg);
+}
+
+.torn-notebook-sheet {
+    position: relative;
+    padding: 28px 28px 36px 72px;
+    background-color: #f6f0e1;
+    color: #1c1917;
+    /* Vertical double red margin line + horizontal ruled notebook lines */
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 52px,
+            rgba(202, 58, 58, 0.45) 52px,
+            rgba(202, 58, 58, 0.45) 53.5px,
+            transparent 53.5px,
+            transparent 56.5px,
+            rgba(202, 58, 58, 0.28) 56.5px,
+            rgba(202, 58, 58, 0.28) 57.5px,
+            transparent 57.5px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 29px,
+            rgba(88, 138, 178, 0.24) 29px,
+            rgba(88, 138, 178, 0.24) 30px
+        );
+    background-position: 0 0, 0 58px;
+    /* Hand-torn jagged bottom edge */
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 94%,
+        97% 98%,
+        94% 93%,
+        90% 99%,
+        86% 94%,
+        82% 98%,
+        78% 93%,
+        74% 99%,
+        69% 94%,
+        65% 98%,
+        60% 93%,
+        56% 99%,
+        51% 94%,
+        47% 98%,
+        42% 93%,
+        38% 99%,
+        33% 94%,
+        29% 98%,
+        24% 93%,
+        20% 99%,
+        15% 94%,
+        11% 98%,
+        6% 93%,
+        3% 98%,
+        0% 94%
+    );
+}
+
+/* Spiral Ring Ripped Punch-Holes Strip on Left Margin */
+.notebook-spiral-holes {
+    position: absolute;
+    top: 14px;
+    bottom: 26px;
+    left: 0;
+    width: 34px;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 20px 14px, #0d1b15 5.5px, rgba(90, 75, 55, 0.35) 6.2px, transparent 6.8px),
+        linear-gradient(to bottom, transparent 11px, #0d1b15 11.5px, #0d1b15 16.5px, transparent 17px);
+    background-size: 34px 28px, 16px 28px;
+    background-position: 0 0, 0 0;
+    background-repeat: repeat-y;
+}
+
+@media (max-width: 639px) {
+    .torn-notebook-wrap {
+        transform: rotate(0deg);
+    }
+
+    .torn-notebook-sheet {
+        padding: 24px 18px 34px 50px;
+        background-image:
+            linear-gradient(
+                to right,
+                transparent 36px,
+                rgba(202, 58, 58, 0.42) 36px,
+                rgba(202, 58, 58, 0.42) 37.5px,
+                transparent 37.5px
+            ),
+            repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 29px,
+                rgba(88, 138, 178, 0.22) 29px,
+                rgba(88, 138, 178, 0.22) 30px
             );
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-            z-index: 0;
-        }
+    }
 
-        .glass-card:hover::before {
-            opacity: 1;
-        }
+    .notebook-spiral-holes {
+        width: 26px;
+        background-image:
+            radial-gradient(circle at 15px 14px, #0d1b15 4.5px, rgba(90, 75, 55, 0.35) 5.2px, transparent 5.8px),
+            linear-gradient(to bottom, transparent 12px, #0d1b15 12.5px, #0d1b15 15.5px, transparent 16px);
+        background-size: 26px 28px, 12px 28px;
+    }
+}
 
-        .glass-card-interactive:hover {
-            transform: translateY(-3px);
-            border-color: rgba(255, 255, 255, 0.16);
-            border-top-color: rgba(255, 255, 255, 0.25);
-            box-shadow: 0 26px 55px -18px rgba(0, 0, 0, 0.85), 0 0 30px -10px rgba(99, 102, 241, 0.15);
-        }
+/* ==========================================================================
+   7. CASE FILE MODAL (CLASSIFIED MANILA FOLDER)
+   ========================================================================== */
 
-        /* Glass Segmented Control */
-        .glass-segment {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
+.case-modal-backdrop {
+    background: rgba(4, 10, 7, 0.8);
+    backdrop-filter: blur(5px);
+}
 
-        .segment-btn {
-            color: #94A3B8;
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+.case-folder {
+    position: relative;
+    background-color: var(--paper-manila);
+    border: 1px solid #b59b6d;
+    border-radius: 0 6px 6px 6px;
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.88),
+        inset 0 0 40px rgba(133, 102, 54, 0.18);
+    animation: caseModalOpen 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        .segment-btn:hover {
-            color: #F8FAFC;
-        }
+.case-folder-tab {
+    position: absolute;
+    top: -30px;
+    left: -1px;
+    height: 31px;
+    padding: 5px 22px 0 16px;
+    background-color: var(--paper-manila);
+    border: 1px solid #b59b6d;
+    border-bottom: none;
+    border-radius: 7px 14px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #3f3222;
+}
 
-        .segment-btn.active {
-            background: rgba(255, 255, 255, 0.11);
-            color: #FFFFFF;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        }
+.case-inner-sheet {
+    background-color: #f7f3e8;
+    border: 1px solid rgba(110, 92, 64, 0.26);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
 
-        /* Ambient Text Gradient */
-        .text-ambient-gradient {
-            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 48%, #94A3B8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+/* ==========================================================================
+   7B. EXPERIENCE EVIDENCE POLAROID GALLERY MODAL
+   ========================================================================== */
 
-        /* Glass Modal Sheet */
-        .glass-modal-backdrop {
-            background: rgba(3, 4, 8, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
+.exp-gallery-polaroid {
+    position: relative;
+    background: var(--paper-polaroid);
+    padding: 12px 12px 18px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+    border-radius: 2px;
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.32),
+        inset 0 0 18px rgba(168, 148, 114, 0.14);
+}
 
-        .glass-modal-panel {
-            background: linear-gradient(160deg, rgba(18, 22, 34, 0.88) 0%, rgba(10, 12, 19, 0.94) 100%);
-            backdrop-filter: saturate(160%) blur(28px);
-            -webkit-backdrop-filter: saturate(160%) blur(28px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top-color: rgba(255, 255, 255, 0.22);
-            box-shadow: 0 32px 80px -15px rgba(0, 0, 0, 0.9);
-        }
+.exp-gallery-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    background: #101815;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        /* Custom Subtle Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #06070B;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.22);
-        }
+.exp-gallery-viewport::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(130deg, rgba(255, 255, 255, 0.1) 0%, transparent 45%, rgba(0, 0, 0, 0.34) 100%);
+    pointer-events: none;
+}
+
+.exp-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background: rgba(12, 20, 16, 0.78);
+    color: #f3eee3;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exp-nav-arrow:hover {
+    background: #991b1b;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.exp-thumb-btn {
+    position: relative;
+    background: var(--paper-polaroid);
+    padding: 4px 4px 8px 4px;
+    border: 2px solid rgba(92, 74, 48, 0.3);
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exp-thumb-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+}
+
+.exp-thumb-btn.is-active {
+    opacity: 1;
+    border-color: #991b1b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes caseModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================================================
+   8. MOBILE ADJUSTMENTS (< 768px) — COMPACT CARDS & BREATHING ROOM (2-4 BOXES/SCREEN)
+   ========================================================================== */
+
+/* Protrude sticky-note pushpins slightly above top paper border so strings emerge cleanly */
+.sticky-note > .pushpin {
+    top: -7px !important;
+}
+
+@media (max-width: 767px) {
+    /* Preserve the tactile board while removing the most expensive continuous
+       effects from small touch devices. */
+    .cursor-lamp {
+        display: none;
+    }
+
+    .desk-grain {
+        opacity: 0.018;
+    }
+
+    .red-string.is-highlighted {
+        animation: none;
+        filter: none;
+    }
+
+    .ruler-corner {
+        width: 14px;
+        height: 16px;
+        font-size: 6px;
+    }
+
+    .ruler-top {
+        left: 14px;
+        height: 16px;
+    }
+
+    .ruler-left {
+        top: 16px;
+        width: 14px;
+    }
+
+    #investigation-board {
+        padding-left: 14px;
+        padding-top: 16px;
+    }
+
+    /* Proportional smaller pushpins for compact mobile cards */
+    .pushpin {
+        width: 13px;
+        height: 13px;
+    }
+
+    .pushpin::after {
+        top: 3px;
+        left: 3px;
+        width: 4px;
+        height: 4px;
+    }
+
+    /* Scale down floating electronics subtly on small screens */
+    .wb-comp-floater {
+        transform: scale(0.65);
+        opacity: 0.22 !important;
+    }
+
+    /* Keep the electronics visible, but freeze their motion on mobile. */
+    .wb-float-a,
+    .wb-float-b,
+    .wb-float-c,
+    .wb-spin-slow,
+    .solder-tip-glow,
+    .solder-smoke-path,
+    .led-bulb-glow {
+        animation: none !important;
+    }
+
+    /* Compact File Clip navigation */
+    .file-clip-nav-wrap {
+        top: 6px;
+        right: 6px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .file-clip-tabs-row {
+        gap: 2px;
+    }
+
+    .file-clip-tab {
+        padding: 4.5px 5px 4px 5px;
+    }
+
+    .file-clip-tab .tab-num {
+        font-size: 7px;
+    }
+
+    .file-clip-tab .tab-label {
+        font-size: 7.5px;
+        letter-spacing: 0.01em;
+    }
+
+    .wire-paperclip {
+        display: none;
+    }
+
+    /* Wide, airy outer left & right cutting-mat margins on ALL mobile sections! */
+    #intro {
+        padding-left: 1.75rem !important;
+        padding-right: 1.75rem !important;
+        padding-top: 4.25rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    #projects,
+    #experience,
+    #books,
+    #guestbook,
+    #contact {
+        padding: 3rem 1.75rem !important;
+    }
+
+    .section-pin-badge {
+        padding: 3.5px 14px 4.5px 25px;
+        font-size: 16px;
+    }
+
+    /* 1. HERO COMPACT CARDS WITH EXTRA BREATHING SPACE */
+    .hero-dossier {
+        max-width: 92% !important;
+        padding: 13px !important;
+        padding-top: 17px !important;
+        transform: rotate(-0.4deg);
+    }
+
+    #intro .lg\:col-span-5 {
+        max-width: 92%;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 16px !important;
+    }
+
+    .profile-polaroid {
+        padding: 6px 6px 9px 6px;
+        transform: rotate(1.4deg);
+    }
+
+    /* 2. PROJECTS: Airy Side-by-Side Compact [Polaroid + Sticky Note] */
+    #projects-board {
+        row-gap: 1.9rem !important;
+    }
+
+    .project-cluster {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between;
+        gap: 14px !important;
+        padding: 0 4px;
+    }
+
+    .project-cluster > .polaroid-card {
+        width: 53% !important;
+        padding: 6px 6px 8px 6px;
+        transform: rotate(-1deg);
+    }
+
+    .project-cluster > .polaroid-card .polaroid-photo {
+        height: 68px;
+        padding: 4px;
+    }
+
+    .project-cluster > .polaroid-card .polaroid-photo svg {
+        height: 38px;
+    }
+
+    /* Hide tiny bottom tag pills on compact mobile Polaroid to keep cards clean & airy */
+    .project-cluster > .polaroid-card .flex-wrap {
+        display: none;
+    }
+
+    .project-cluster > .polaroid-card h3 {
+        font-size: 11.5px;
+        line-height: 1.22;
+    }
+
+    .project-cluster > .polaroid-card p {
+        font-size: 10px;
+        line-height: 1.26;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .project-cluster > .polaroid-card .pt-3 {
+        padding-top: 5px;
+    }
+
+    .project-cluster > .sticky-note {
+        width: 42% !important;
+        margin-top: 10px !important;
+        transform: rotate(1.5deg);
+    }
+
+    /* Compact Sticky Notes across Hero, Projects, Experience & Guestbook */
+    .sticky-note {
+        --fold-size: 12px;
+    }
+
+    .sticky-note:hover {
+        --fold-size: 20px;
+    }
+
+    .sticky-note-sheet {
+        padding: 10px 8px 12px 8px;
+        min-height: 0 !important;
+    }
+
+    .project-cluster > .sticky-note h4 {
+        font-size: 14.5px;
+    }
+
+    .project-cluster > .sticky-note p {
+        font-size: 9.5px;
+        line-height: 1.26;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* 3. EXPERIENCE: Airy 2x2 Compact Sticky Notes Grid */
+    #experience-grid {
+        column-gap: 16px !important;
+        row-gap: 24px !important;
+        padding: 0 4px;
+    }
+
+    .exp-sticky {
+        transform: rotate(-0.8deg);
+    }
+
+    .exp-sticky:nth-child(even) {
+        transform: rotate(1deg);
+        margin-top: 10px;
+    }
+
+    .exp-sticky h3 {
+        font-size: 15px !important;
+        margin-top: 4px !important;
+    }
+
+    .exp-sticky p.font-note {
+        font-size: 10px !important;
+        line-height: 1.28 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-top: 4px !important;
+    }
+
+    /* 4. BOOKS: Airy 2x2 Compact Book Cards */
+    #books-grid {
+        column-gap: 16px !important;
+        row-gap: 24px !important;
+        padding: 0 4px;
+    }
+
+    .book-rec-card {
+        transform: rotate(-0.5deg);
+        padding: 9px;
+        gap: 7px !important;
+    }
+
+    .book-rec-card:nth-child(even) {
+        transform: rotate(0.7deg);
+    }
+
+    .book-cover-3d {
+        width: 58px;
+        height: 84px;
+    }
+
+    .book-ribbon-mark {
+        left: 12px;
+        width: 7px;
+        height: 10px;
+        bottom: -6px;
+    }
+
+    /* 5. GUESTBOOK: Petite Centered Form + Airy 2-Column Sticky Notes */
+    #guestbook-form {
+        max-width: 215px !important;
+        padding: 11px !important;
+    }
+
+    #guestbook-wall {
+        column-gap: 16px !important;
+        row-gap: 24px !important;
+        padding: 0 4px;
+    }
+
+    #guestbook-wall .sticky-note-sheet p {
+        font-size: 10.5px;
+        line-height: 1.28;
+    }
+
+    #guestbook-wall .font-hand {
+        font-size: 13.5px;
+    }
+
+    /* Prevent iOS/Android input auto-zoom on tap */
+    .guestbook-input {
+        font-size: 16px;
+        padding: 5px 8px;
+    }
+}
